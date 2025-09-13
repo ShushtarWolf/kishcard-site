@@ -6,7 +6,7 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import SvgIcon from "~/components/ui/SvgIcon.vue"
 
 const _props = withDefaults(defineProps<{ icon?: string; title?: string; desc?: string }>(), {
