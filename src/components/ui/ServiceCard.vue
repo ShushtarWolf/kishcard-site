@@ -22,6 +22,8 @@ defineOptions({
 
 <style scoped>
 .icon-lg {
-  @apply text-primary text-4xl;
+  color: #2563eb; /* text-primary */
+  font-size: 2.25rem; /* text-4xl */
+  line-height: 2.5rem;
 }
 </style>
