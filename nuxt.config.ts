@@ -4,12 +4,12 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   compatibilityDate: '2025-09-07',
   modules: [
-    '@nuxt/ui',
-    '@nuxt/content',
+    '@pinia/nuxt',
     '@vite-pwa/nuxt',
     '@nuxtjs/i18n',
-    '@pinia/nuxt',
     '@vueuse/nuxt',
+    '@nuxt/ui',
+    '@nuxt/content',
     '@nuxtjs/color-mode'
   ],
   
@@ -77,10 +77,7 @@ export default defineNuxtConfig({
 
   // CSS Configuration
   css: [
-    '~/assets/css/main.css',
-    '~/styles/glass.css',
-    '~/styles/liquid-tokens.css',
-    '~/styles/liquid-ui.css'
+    '@/assets/css/main.css'
   ],
 
   // App Configuration
@@ -113,7 +110,9 @@ export default defineNuxtConfig({
 
   // Build Configuration
   nitro: {
-    prerender: false
+    prerender: {
+      routes: []
+    }
   },
 
   // Pinia Configuration
