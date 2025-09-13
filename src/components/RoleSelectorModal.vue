@@ -40,9 +40,9 @@ function selectRole(role: 'resident' | 'tourist') {
   localStorage.setItem('userRole', role)
   show.value = false
   if (role === 'resident') {
-    router.push('/dashboard-resident')
+    router.push('/dashboard/resident')
   } else if (role === 'tourist') {
-    router.push('/dashboard-tourist')
+    router.push('/dashboard/tourist')
   }
 }
 </script>

@@ -37,7 +37,7 @@
           </div>
           <h2 class="text-lg font-semibold mb-2">گردشگر / بازدیدکننده</h2>
           <p class="text-sm text-gray-500 mb-6">رزرو جاذبه‌ها، کوپن‌های تخفیف و خدمات سفر در کیش</p>
-          <button onclick="window.location.href='/dashboard-tourist'" class="w-full py-3 bg-green-600 hover:bg-green-700 text-white rounded-full shadow">
+          <button onclick="window.location.href='/dashboard/tourist'" class="w-full py-3 bg-green-600 hover:bg-green-700 text-white rounded-full shadow">
             ورود به داشبورد گردشگر
           </button>
         </div>
@@ -49,7 +49,7 @@
           </div>
           <h2 class="text-lg font-semibold mb-2">کیشوند</h2>
           <p class="text-sm text-gray-500 mb-6">دسترسی به پروژه‌های سرمایه‌گذاری، خدمات مالی و مزایای محلی</p>
-          <button onclick="window.location.href='/dashboard-resident'" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-full shadow">
+          <button onclick="window.location.href='/dashboard/resident'" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-full shadow">
             ورود به داشبورد کیشوند
           </button>
         </div>

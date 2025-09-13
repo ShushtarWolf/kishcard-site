@@ -1,5 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
+  srcDir: 'src',
   devtools: { enabled: true },
   compatibilityDate: '2025-09-07',
   modules: [
@@ -76,10 +77,10 @@ export default defineNuxtConfig({
 
   // CSS Configuration
   css: [
-    '~/assets/css/main.css', 
-    '~/assets/styles/glass.css',
-    '~/assets/styles/liquid-tokens.css',
-    '~/assets/styles/liquid-ui.css'
+    '~/assets/css/main.css',
+    '~/styles/glass.css',
+    '~/styles/liquid-tokens.css',
+    '~/styles/liquid-ui.css'
   ],
 
   // App Configuration
@@ -117,7 +118,7 @@ export default defineNuxtConfig({
 
   // Pinia Configuration
   pinia: {
-    storesDirs: ['./stores/**']
+    storesDirs: ['./src/store/**']
   },
 
   // Components Configuration

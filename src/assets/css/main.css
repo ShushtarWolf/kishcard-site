@@ -1,7 +1,7 @@
 @import "tailwindcss" theme(static);
 @import "@nuxt/ui";
-@import "../styles/liquid-tokens.css";
-@import "../styles/liquid-ui.css";
+@import "../@/styles/liquid-tokens.css";
+@import "../@/styles/liquid-ui.css";
 
 /* =============== Touch Target Accessibility =============== */
 /* Ensure minimum 44px touch targets for mobile accessibility */
