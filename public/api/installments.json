@@ -1,0 +1,38 @@
+[
+  {
+    "id": "inst-1",
+    "userId": "user-1",
+    "projectId": "project-1",
+    "amount": 500000,
+    "dueDate": "2024-03-01T00:00:00Z",
+    "status": "upcoming",
+    "type": "monthly",
+    "description": "Monthly installment for Kish Residential Complex",
+    "paidDate": null,
+    "createdAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "id": "inst-2",
+    "userId": "user-1",
+    "projectId": "project-1",
+    "amount": 500000,
+    "dueDate": "2024-02-01T00:00:00Z",
+    "status": "paid",
+    "type": "monthly",
+    "description": "Monthly installment for Kish Residential Complex",
+    "paidDate": "2024-02-01T10:30:00Z",
+    "createdAt": "2024-01-15T10:30:00Z"
+  },
+  {
+    "id": "inst-3",
+    "userId": "user-1",
+    "projectId": "project-3",
+    "amount": 750000,
+    "dueDate": "2024-01-15T00:00:00Z",
+    "status": "overdue",
+    "type": "monthly",
+    "description": "Monthly installment for Luxury Kish Hotel",
+    "paidDate": null,
+    "createdAt": "2024-01-15T10:30:00Z"
+  }
+]

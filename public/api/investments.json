@@ -1,0 +1,26 @@
+[
+  {
+    "id": "inv-1",
+    "userId": "user-1",
+    "projectId": "project-1",
+    "units": 10,
+    "amount": 10000000,
+    "date": "2024-01-15T10:30:00Z",
+    "status": "active",
+    "expectedReturn": 1800000,
+    "actualReturn": 1800000,
+    "returnDate": "2024-02-01T09:00:00Z"
+  },
+  {
+    "id": "inv-2",
+    "userId": "user-1",
+    "projectId": "project-3",
+    "units": 5,
+    "amount": 15000000,
+    "date": "2024-02-10T14:20:00Z",
+    "status": "active",
+    "expectedReturn": 3750000,
+    "actualReturn": null,
+    "returnDate": null
+  }
+]

@@ -1,0 +1,166 @@
+[
+  {
+    "id": "job-1",
+    "title": "مدیر فروش",
+    "titleEn": "Sales Manager",
+    "company": "شرکت توسعه کیش",
+    "companyEn": "Kish Development Company",
+    "location": "جزیره کیش",
+    "locationEn": "Kish Island",
+    "category": "sales",
+    "employmentType": "fullTime",
+    "salary": "15000000-20000000",
+    "description": "مدیریت تیم فروش و توسعه بازار در جزیره کیش",
+    "descriptionEn": "Manage sales team and market development on Kish Island",
+    "requirements": [
+      "حداقل 5 سال تجربه در فروش",
+      "مدرک کارشناسی یا بالاتر",
+      "تسلط به زبان انگلیسی",
+      "تجربه کار در منطقه آزاد"
+    ],
+    "requirementsEn": [
+      "Minimum 5 years sales experience",
+      "Bachelor's degree or higher",
+      "English proficiency",
+      "Free zone work experience"
+    ],
+    "benefits": [
+      "حقوق رقابتی",
+      "بیمه تکمیلی",
+      "پاداش عملکرد",
+      "امکانات تفریحی"
+    ],
+    "benefitsEn": [
+      "Competitive salary",
+      "Health insurance",
+      "Performance bonus",
+      "Recreational facilities"
+    ],
+    "isActive": true,
+    "postedAt": "2024-02-15",
+    "expiresAt": "2024-03-15"
+  },
+  {
+    "id": "job-2",
+    "title": "مهندس نرم‌افزار",
+    "titleEn": "Software Engineer",
+    "company": "شرکت فناوری کیش",
+    "companyEn": "Kish Technology Company",
+    "location": "جزیره کیش",
+    "locationEn": "Kish Island",
+    "category": "technology",
+    "employmentType": "fullTime",
+    "salary": "20000000-30000000",
+    "description": "توسعه و نگهداری سیستم‌های نرم‌افزاری",
+    "descriptionEn": "Develop and maintain software systems",
+    "requirements": [
+      "تسلط به JavaScript و Vue.js",
+      "تجربه کار با Nuxt.js",
+      "آشنایی با پایگاه داده",
+      "مدرک کارشناسی کامپیوتر"
+    ],
+    "requirementsEn": [
+      "Proficiency in JavaScript and Vue.js",
+      "Experience with Nuxt.js",
+      "Database knowledge",
+      "Computer Science degree"
+    ],
+    "benefits": [
+      "حقوق رقابتی",
+      "بیمه تکمیلی",
+      "امکانات کار از راه دور",
+      "فرصت رشد"
+    ],
+    "benefitsEn": [
+      "Competitive salary",
+      "Health insurance",
+      "Remote work options",
+      "Growth opportunities"
+    ],
+    "isActive": true,
+    "postedAt": "2024-02-10",
+    "expiresAt": "2024-03-10"
+  },
+  {
+    "id": "job-3",
+    "title": "منشی هتل",
+    "titleEn": "Hotel Receptionist",
+    "company": "هتل کیش گرند",
+    "companyEn": "Kish Grand Hotel",
+    "location": "جزیره کیش",
+    "locationEn": "Kish Island",
+    "category": "hospitality",
+    "employmentType": "fullTime",
+    "salary": "8000000-12000000",
+    "description": "استقبال و خدمات به مهمانان هتل",
+    "descriptionEn": "Welcome and serve hotel guests",
+    "requirements": [
+      "تجربه کار در هتل",
+      "تسلط به زبان انگلیسی",
+      "مهارت ارتباطی قوی",
+      "آشنایی با سیستم‌های رزرو"
+    ],
+    "requirementsEn": [
+      "Hotel work experience",
+      "English proficiency",
+      "Strong communication skills",
+      "Reservation system knowledge"
+    ],
+    "benefits": [
+      "حقوق ثابت",
+      "پاداش",
+      "امکانات اقامت",
+      "آموزش رایگان"
+    ],
+    "benefitsEn": [
+      "Fixed salary",
+      "Tips",
+      "Accommodation facilities",
+      "Free training"
+    ],
+    "isActive": true,
+    "postedAt": "2024-02-12",
+    "expiresAt": "2024-03-12"
+  },
+  {
+    "id": "job-4",
+    "title": "راننده تاکسی",
+    "titleEn": "Taxi Driver",
+    "company": "شرکت تاکسی کیش",
+    "companyEn": "Kish Taxi Company",
+    "location": "جزیره کیش",
+    "locationEn": "Kish Island",
+    "category": "transport",
+    "employmentType": "partTime",
+    "salary": "10000000-15000000",
+    "description": "خدمات حمل و نقل مسافران در جزیره کیش",
+    "descriptionEn": "Passenger transportation services on Kish Island",
+    "requirements": [
+      "گواهینامه معتبر",
+      "تجربه رانندگی",
+      "آشنایی با جزیره کیش",
+      "مهارت ارتباطی"
+    ],
+    "requirementsEn": [
+      "Valid driver's license",
+      "Driving experience",
+      "Knowledge of Kish Island",
+      "Communication skills"
+    ],
+    "benefits": [
+      "درآمد روزانه",
+      "انعطاف ساعات کار",
+      "پشتیبانی فنی",
+      "بیمه حوادث"
+    ],
+    "benefitsEn": [
+      "Daily income",
+      "Flexible hours",
+      "Technical support",
+      "Accident insurance"
+    ],
+    "isActive": true,
+    "postedAt": "2024-02-08",
+    "expiresAt": "2024-03-08"
+  }
+]

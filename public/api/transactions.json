@@ -1,0 +1,70 @@
+[
+  {
+    "id": "txn-1",
+    "userId": "user-1",
+    "type": "credit",
+    "amount": 5000000,
+    "description": "Wallet Top-up",
+    "reference": "TXN-001",
+    "status": "completed",
+    "date": "2024-02-15T10:30:00Z",
+    "method": "bank_transfer"
+  },
+  {
+    "id": "txn-2",
+    "userId": "user-1",
+    "type": "investment",
+    "amount": -10000000,
+    "description": "Project Investment",
+    "reference": "INV-001",
+    "status": "completed",
+    "date": "2024-02-10T14:20:00Z",
+    "method": "wallet",
+    "projectId": "project-1"
+  },
+  {
+    "id": "txn-3",
+    "userId": "user-1",
+    "type": "return",
+    "amount": 1800000,
+    "description": "Investment Return",
+    "reference": "RET-001",
+    "status": "completed",
+    "date": "2024-02-01T09:00:00Z",
+    "method": "wallet",
+    "projectId": "project-1"
+  },
+  {
+    "id": "txn-4",
+    "userId": "user-1",
+    "type": "commission",
+    "amount": 500000,
+    "description": "Referral Commission",
+    "reference": "COM-001",
+    "status": "completed",
+    "date": "2024-01-25T16:45:00Z",
+    "method": "wallet"
+  },
+  {
+    "id": "txn-5",
+    "userId": "user-2",
+    "type": "credit",
+    "amount": 2000000,
+    "description": "Wallet Top-up",
+    "reference": "TXN-002",
+    "status": "completed",
+    "date": "2024-02-18T11:15:00Z",
+    "method": "credit_card"
+  },
+  {
+    "id": "txn-6",
+    "userId": "user-1",
+    "type": "debit",
+    "amount": -1000000,
+    "description": "Service Fee",
+    "reference": "FEE-001",
+    "status": "completed",
+    "date": "2024-02-05T13:30:00Z",
+    "method": "wallet"
+  }
+]

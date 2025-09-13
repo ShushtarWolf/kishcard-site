@@ -1,0 +1,42 @@
+[
+  {
+    "id": "notif-1",
+    "userId": "user-1",
+    "title": "Payment Reminder",
+    "message": "Your monthly installment payment is due in 3 days",
+    "type": "payment",
+    "isRead": false,
+    "createdAt": "2024-02-17T10:30:00Z"
+  },
+  {
+    "id": "notif-2",
+    "userId": "user-1",
+    "title": "Investment Return",
+    "message": "You have received 1,800,000 Rial from Kish Residential Complex",
+    "type": "investment",
+    "isRead": false,
+    "createdAt": "2024-02-01T09:00:00Z"
+  },
+  {
+    "id": "notif-3",
+    "userId": "user-1",
+    "title": "New Project Available",
+    "titleEn": "New Project Available",
+    "message": "Kish Mall Commercial Center is now open for investment",
+    "messageEn": "Kish Mall Commercial Center is now open for investment",
+    "type": "system",
+    "isRead": true,
+    "createdAt": "2024-01-28T14:20:00Z"
+  },
+  {
+    "id": "notif-4",
+    "userId": "user-2",
+    "title": "Reservation Confirmed",
+    "titleEn": "Reservation Confirmed",
+    "message": "Your reservation at Kish Dolphin Park has been confirmed",
+    "messageEn": "Your reservation at Kish Dolphin Park has been confirmed",
+    "type": "reservation",
+    "isRead": false,
+    "createdAt": "2024-02-15T10:30:00Z"
+  }
+]

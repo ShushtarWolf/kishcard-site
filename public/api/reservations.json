@@ -1,0 +1,41 @@
+[
+  {
+    "id": "res-1",
+    "userId": "user-2",
+    "name": "Kish Dolphin Park",
+    "category": "attractions",
+    "bookingId": "KDP-2024-001",
+    "date": "2024-03-15T14:00:00Z",
+    "duration": 120,
+    "price": 500000,
+    "status": "confirmed",
+    "qrCode": "QR-KDP-2024-001",
+    "createdAt": "2024-02-15T10:30:00Z"
+  },
+  {
+    "id": "res-2",
+    "userId": "user-2",
+    "name": "Marina Restaurant",
+    "category": "restaurants",
+    "bookingId": "MR-2024-002",
+    "date": "2024-03-20T19:00:00Z",
+    "duration": 90,
+    "price": 800000,
+    "status": "pending",
+    "qrCode": "QR-MR-2024-002",
+    "createdAt": "2024-02-18T15:45:00Z"
+  },
+  {
+    "id": "res-3",
+    "userId": "user-1",
+    "name": "Kish Grand Hotel",
+    "category": "hotels",
+    "bookingId": "KGH-2024-003",
+    "date": "2024-03-25T15:00:00Z",
+    "duration": 1440,
+    "price": 2000000,
+    "status": "confirmed",
+    "qrCode": "QR-KGH-2024-003",
+    "createdAt": "2024-02-20T09:15:00Z"
+  }
+]

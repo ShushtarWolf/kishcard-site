@@ -1,0 +1,242 @@
+/* Liquid Glass Design Tokens - iOS 26 Style */
+/* Light-only design system with no dark mode support */
+
+:root {
+  /* === LIQUID GLASS COLORS === */
+  
+  /* Primary Glass Colors - Travel App Teal */
+  --liquid-glass-primary: #20B2AA;
+  --liquid-glass-primary-light: #4DD4CC;
+  --liquid-glass-primary-dark: #1A9B94;
+  
+  /* Secondary Glass Colors - Travel App Orange */
+  --liquid-glass-secondary: #FF8C00;
+  --liquid-glass-secondary-light: #FFA500;
+  --liquid-glass-secondary-dark: #E67E00;
+  
+  /* Accent Colors */
+  --liquid-glass-accent: #FF3B30;
+  --liquid-glass-accent-light: #FF6B61;
+  --liquid-glass-accent-dark: #CC2E26;
+  
+  /* Success Colors - Travel App Green */
+  --liquid-glass-success: #32CD32;
+  --liquid-glass-success-light: #5CE85C;
+  --liquid-glass-success-dark: #28B828;
+  
+  /* Warning Colors - Travel App Yellow/Orange */
+  --liquid-glass-warning: #FFD700;
+  --liquid-glass-warning-light: #FFE55C;
+  --liquid-glass-warning-dark: #E6C200;
+  
+  /* Neutral Colors - Travel App Palette */
+  --liquid-glass-white: #FFFFFF;
+  --liquid-glass-gray-50: #F8F9FA;
+  --liquid-glass-gray-100: #F1F3F4;
+  --liquid-glass-gray-200: #E8EAED;
+  --liquid-glass-gray-300: #DADCE0;
+  --liquid-glass-gray-400: #9AA0A6;
+  --liquid-glass-gray-500: #5F6368;
+  --liquid-glass-gray-600: #3C4043;
+  --liquid-glass-gray-700: #202124;
+  --liquid-glass-gray-800: #1A1A1A;
+  --liquid-glass-gray-900: #000000;
+  
+  /* === LIQUID GLASS SURFACES === */
+  
+  /* Glass Surface Colors */
+  --liquid-glass-surface: rgba(255, 255, 255, 0.8);
+  --liquid-glass-surface-elevated: rgba(255, 255, 255, 0.9);
+  --liquid-glass-surface-overlay: rgba(255, 255, 255, 0.95);
+  
+  /* Glass Background Colors - Travel App */
+  --liquid-glass-bg-primary: linear-gradient(135deg, #ffffff 0%, #f8f9fa 30%, #f1f3f4 70%, #e8eaed 100%);
+  --liquid-glass-bg-secondary: linear-gradient(135deg, #f8f9fa 0%, #f1f3f4 50%, #e8eaed 100%);
+  --liquid-glass-bg-accent: linear-gradient(135deg, rgba(32, 178, 170, 0.05) 0%, rgba(255, 140, 0, 0.05) 100%);
+  
+  /* === LIQUID GLASS BLUR === */
+  
+  /* Backdrop Blur Values */
+  --liquid-glass-blur-sm: blur(8px);
+  --liquid-glass-blur-md: blur(16px);
+  --liquid-glass-blur-lg: blur(24px);
+  --liquid-glass-blur-xl: blur(32px);
+  
+  /* === LIQUID GLASS SHADOWS === */
+  
+  /* Glass Shadow System */
+  --liquid-glass-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.1);
+  --liquid-glass-shadow-md: 0 4px 6px rgba(0, 0, 0, 0.05), 0 2px 4px rgba(0, 0, 0, 0.06);
+  --liquid-glass-shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.05);
+  --liquid-glass-shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.1), 0 10px 10px rgba(0, 0, 0, 0.04);
+  --liquid-glass-shadow-2xl: 0 25px 50px rgba(0, 0, 0, 0.15);
+  
+  /* Glass Inner Shadows */
+  --liquid-glass-shadow-inner: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+  --liquid-glass-shadow-inner-lg: inset 0 4px 8px rgba(0, 0, 0, 0.1);
+  
+  /* === LIQUID GLASS BORDERS === */
+  
+  /* Border Colors */
+  --liquid-glass-border: rgba(255, 255, 255, 0.2);
+  --liquid-glass-border-light: rgba(255, 255, 255, 0.1);
+  --liquid-glass-border-dark: rgba(255, 255, 255, 0.3);
+  
+  /* Border Radius */
+  --liquid-glass-radius-sm: 8px;
+  --liquid-glass-radius-md: 12px;
+  --liquid-glass-radius-lg: 16px;
+  --liquid-glass-radius-xl: 20px;
+  --liquid-glass-radius-2xl: 24px;
+  --liquid-glass-radius-full: 9999px;
+  
+  /* === TRAVEL APP SPACING === */
+  
+  /* Spacing Scale - Travel App Clean & Generous */
+  --liquid-glass-space-1: 0.25rem;  /* 4px */
+  --liquid-glass-space-2: 0.5rem;   /* 8px */
+  --liquid-glass-space-3: 0.75rem;  /* 12px */
+  --liquid-glass-space-4: 1rem;     /* 16px */
+  --liquid-glass-space-5: 1.25rem;  /* 20px */
+  --liquid-glass-space-6: 1.5rem;   /* 24px */
+  --liquid-glass-space-8: 2rem;     /* 32px */
+  --liquid-glass-space-10: 2.5rem;  /* 40px */
+  --liquid-glass-space-12: 3rem;    /* 48px */
+  --liquid-glass-space-16: 4rem;    /* 64px */
+  --liquid-glass-space-20: 5rem;    /* 80px */
+  --liquid-glass-space-24: 6rem;    /* 96px */
+  --liquid-glass-space-32: 8rem;    /* 128px */
+  
+  /* Travel App Component Spacing */
+  --travel-spacing-xs: 0.5rem;      /* 8px - Tight spacing */
+  --travel-spacing-sm: 0.75rem;     /* 12px - Small spacing */
+  --travel-spacing-md: 1rem;        /* 16px - Medium spacing */
+  --travel-spacing-lg: 1.5rem;      /* 24px - Large spacing */
+  --travel-spacing-xl: 2rem;        /* 32px - Extra large spacing */
+  --travel-spacing-2xl: 3rem;       /* 48px - Double extra large */
+  --travel-spacing-3xl: 4rem;       /* 64px - Triple extra large */
+  
+  /* Travel App Layout Spacing */
+  --travel-container-padding: 1.5rem;    /* 24px - Container padding */
+  --travel-section-padding: 3rem;        /* 48px - Section padding */
+  --travel-card-padding: 1.5rem;         /* 24px - Card padding */
+  --travel-button-padding: 0.875rem 1.5rem; /* 14px 24px - Button padding */
+  --travel-input-padding: 0.75rem 1rem;  /* 12px 16px - Input padding */
+  
+  /* Travel App Card & Button Spacing */
+  --travel-card-gap: 1.5rem;             /* 24px - Space between cards */
+  --travel-card-margin: 1.5rem;          /* 24px - Card margins */
+  --travel-button-gap: 0.75rem;          /* 12px - Space between buttons */
+  --travel-button-margin: 0.5rem;        /* 8px - Button margins */
+  --travel-card-button-gap: 1.25rem;     /* 20px - Space between cards and buttons */
+  --travel-section-gap: 2rem;            /* 32px - Space between sections */
+  
+  /* === LIQUID GLASS TYPOGRAPHY === */
+  
+  /* Font Families - Travel App Clean Stack */
+  --liquid-glass-font-sans: 'Inter', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+  --liquid-glass-font-display: 'Inter', 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+  --liquid-glass-font-persian: 'Vazir', 'Tahoma', sans-serif;
+  
+  /* Font Sizes - iOS Typography Scale */
+  --liquid-glass-text-caption: 0.75rem;     /* 12px - Caption */
+  --liquid-glass-text-footnote: 0.8125rem;  /* 13px - Footnote */
+  --liquid-glass-text-body: 1.0625rem;      /* 17px - Body */
+  --liquid-glass-text-title: 1.25rem;       /* 20px - Title */
+  --liquid-glass-text-large-title: 2.125rem; /* 34px - Large Title */
+  
+  /* Legacy font sizes for compatibility */
+  --liquid-glass-text-xs: 0.75rem;    /* 12px */
+  --liquid-glass-text-sm: 0.875rem;   /* 14px */
+  --liquid-glass-text-base: 1rem;     /* 16px */
+  --liquid-glass-text-lg: 1.125rem;   /* 18px */
+  --liquid-glass-text-xl: 1.25rem;    /* 20px */
+  --liquid-glass-text-2xl: 1.5rem;    /* 24px */
+  --liquid-glass-text-3xl: 1.875rem;  /* 30px */
+  --liquid-glass-text-4xl: 2.25rem;   /* 36px */
+  --liquid-glass-text-5xl: 3rem;      /* 48px */
+  
+  /* Font Weights */
+  --liquid-glass-font-light: 300;
+  --liquid-glass-font-normal: 400;
+  --liquid-glass-font-medium: 500;
+  --liquid-glass-font-semibold: 600;
+  --liquid-glass-font-bold: 700;
+  
+  /* Line Heights */
+  --liquid-glass-leading-tight: 1.25;
+  --liquid-glass-leading-snug: 1.375;
+  --liquid-glass-leading-normal: 1.5;
+  --liquid-glass-leading-relaxed: 1.625;
+  --liquid-glass-leading-loose: 2;
+  
+  /* === LIQUID GLASS ANIMATIONS === */
+  
+  /* Transition Durations */
+  --liquid-glass-duration-75: 75ms;
+  --liquid-glass-duration-100: 100ms;
+  --liquid-glass-duration-150: 150ms;
+  --liquid-glass-duration-200: 200ms;
+  --liquid-glass-duration-300: 300ms;
+  --liquid-glass-duration-500: 500ms;
+  --liquid-glass-duration-700: 700ms;
+  --liquid-glass-duration-1000: 1000ms;
+  
+  /* Transition Timing Functions */
+  --liquid-glass-ease-linear: linear;
+  --liquid-glass-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --liquid-glass-ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --liquid-glass-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --liquid-glass-ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  
+  /* === LIQUID GLASS Z-INDEX === */
+  
+  /* Z-Index Scale */
+  --liquid-glass-z-dropdown: 1000;
+  --liquid-glass-z-sticky: 1020;
+  --liquid-glass-z-fixed: 1030;
+  --liquid-glass-z-modal-backdrop: 1040;
+  --liquid-glass-z-modal: 1050;
+  --liquid-glass-z-popover: 1060;
+  --liquid-glass-z-tooltip: 1070;
+  --liquid-glass-z-toast: 1080;
+  
+  /* === LIQUID GLASS BREAKPOINTS === */
+  
+  /* Breakpoint Values */
+  --liquid-glass-breakpoint-sm: 640px;
+  --liquid-glass-breakpoint-md: 768px;
+  --liquid-glass-breakpoint-lg: 1024px;
+  --liquid-glass-breakpoint-xl: 1280px;
+  --liquid-glass-breakpoint-2xl: 1536px;
+}
+
+/* === RTL SUPPORT === */
+[dir="rtl"] {
+  --liquid-glass-font-sans: var(--liquid-glass-font-persian);
+}
+
+/* === LIQUID GLASS UTILITY CLASSES === */
+.liquid-glass-surface {
+  background: var(--liquid-glass-surface);
+  backdrop-filter: var(--liquid-glass-blur-md);
+  border: 1px solid var(--liquid-glass-border);
+  border-radius: var(--liquid-glass-radius-lg);
+  box-shadow: var(--liquid-glass-shadow-lg);
+}
+
+.liquid-glass-surface-elevated {
+  background: var(--liquid-glass-surface-elevated);
+  backdrop-filter: var(--liquid-glass-blur-lg);
+  border: 1px solid var(--liquid-glass-border);
+  border-radius: var(--liquid-glass-radius-lg);
+  box-shadow: var(--liquid-glass-shadow-xl);
+}
+
+.liquid-glass-surface-overlay {
+  background: var(--liquid-glass-surface-overlay);
+  backdrop-filter: var(--liquid-glass-blur-xl);
+  border: 1px solid var(--liquid-glass-border-dark);
+  border-radius: var(--liquid-glass-radius-xl);
+  box-shadow: var(--liquid-glass-shadow-2xl);
+}

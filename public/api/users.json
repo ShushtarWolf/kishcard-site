@@ -1,0 +1,50 @@
+[
+  {
+    "id": "user-1",
+    "firstName": "احمد",
+    "lastName": "محمدی",
+    "email": "ahmad.mohammadi@example.com",
+    "phone": "+98-912-345-6789",
+    "role": "resident",
+    "kishCardId": "KISH-123456",
+    "nationalId": "1234567890",
+    "walletBalance": 50000000,
+    "totalInvested": 15000000,
+    "totalReturns": 2700000,
+    "isActive": true,
+    "createdAt": "2024-01-01",
+    "lastLogin": "2024-02-20T10:30:00Z"
+  },
+  {
+    "id": "user-2",
+    "firstName": "سارا",
+    "lastName": "احمدی",
+    "email": "sara.ahmadi@example.com",
+    "phone": "+98-912-345-6790",
+    "role": "tourist",
+    "kishCardId": null,
+    "nationalId": null,
+    "walletBalance": 10000000,
+    "totalInvested": 0,
+    "totalReturns": 0,
+    "isActive": true,
+    "createdAt": "2024-01-15",
+    "lastLogin": "2024-02-19T15:45:00Z"
+  },
+  {
+    "id": "user-3",
+    "firstName": "علی",
+    "lastName": "رضایی",
+    "email": "ali.rezaei@example.com",
+    "phone": "+98-912-345-6791",
+    "role": "admin",
+    "kishCardId": "KISH-789012",
+    "nationalId": "0987654321",
+    "walletBalance": 0,
+    "totalInvested": 0,
+    "totalReturns": 0,
+    "isActive": true,
+    "createdAt": "2024-01-01",
+    "lastLogin": "2024-02-20T09:15:00Z"
+  }
+]
