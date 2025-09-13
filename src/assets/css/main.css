@@ -13,5 +13,23 @@
 }
 
 /* Buttons */
-.btn-primary { @apply px-4 py-2 rounded-xl text-white bg-primary hover:bg-blue-700 transition; }
-.btn-secondary { @apply px-4 py-2 rounded-xl text-white bg-secondary hover:bg-purple-700 transition; }
+.btn-primary {
+  padding: 0.5rem 1rem; /* py-2 px-4 */
+  border-radius: 0.75rem; /* rounded-xl */
+  color: #ffffff; /* text-white */
+  background-color: #2563eb; /* bg-primary */
+  transition: all 150ms ease;
+}
+.btn-primary:hover {
+  background-color: #1d4ed8; /* hover:bg-blue-700 */
+}
+.btn-secondary {
+  padding: 0.5rem 1rem; /* py-2 px-4 */
+  border-radius: 0.75rem; /* rounded-xl */
+  color: #ffffff; /* text-white */
+  background-color: #9333ea; /* bg-secondary */
+  transition: all 150ms ease;
+}
+.btn-secondary:hover {
+  background-color: #7e22ce; /* hover:bg-purple-700 */
+}
