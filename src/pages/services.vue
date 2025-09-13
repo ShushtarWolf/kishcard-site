@@ -10,9 +10,9 @@
     <section>
       <h2 class="text-xl font-semibold mb-4">خدمات مالی</h2>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <ServiceCard icon="account_balance_wallet" title="کیف پول" desc="مدیریت پرداخت‌ها و تراکنش‌ها"/>
+        <ServiceCard icon="credit-card" title="کیف پول" desc="مدیریت پرداخت‌ها و تراکنش‌ها"/>
         <ServiceCard icon="home" title="اقساط مسکن" desc="پیگیری و پرداخت اقساط خانه‌دار شدن"/>
-        <ServiceCard icon="credit_card" title="کارت بانکی" desc="کارت متصل به حساب بانکی"/>
+        <ServiceCard icon="credit-card" title="کارت بانکی" desc="کارت متصل به حساب بانکی"/>
       </div>
     </section>
 
@@ -20,9 +20,9 @@
     <section>
       <h2 class="text-xl font-semibold mb-4">خدمات گردشگری</h2>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <ServiceCard icon="hotel" title="رزرو هتل" desc="انتخاب و رزرو هتل‌های معتبر کیش"/>
-        <ServiceCard icon="directions_boat" title="تفریحات دریایی" desc="انواع تورهای دریایی و ساحلی"/>
-        <ServiceCard icon="map" title="نقشه گردشگری" desc="نقشه جامع جزیره کیش"/>
+        <ServiceCard icon="building-office-2" title="رزرو هتل" desc="انتخاب و رزرو هتل‌های معتبر کیش"/>
+        <ServiceCard icon="camera" title="تفریحات دریایی" desc="انواع تورهای دریایی و ساحلی"/>
+        <ServiceCard icon="map-pin" title="نقشه گردشگری" desc="نقشه جامع جزیره کیش"/>
       </div>
     </section>
 
@@ -30,9 +30,9 @@
     <section>
       <h2 class="text-xl font-semibold mb-4">خدمات شهروندی</h2>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <ServiceCard icon="local_activity" title="کد تخفیف" desc="کدهای تخفیف ویژه مراکز خرید و رستوران‌ها"/>
-        <ServiceCard icon="event" title="رزرو نوبت" desc="نوبت‌دهی برای خدمات دولتی و شهری"/>
-        <ServiceCard icon="support" title="پشتیبانی" desc="ارتباط سریع با مرکز پشتیبانی"/>
+        <ServiceCard icon="ticket" title="کد تخفیف" desc="کدهای تخفیف ویژه مراکز خرید و رستوران‌ها"/>
+        <ServiceCard icon="calendar" title="رزرو نوبت" desc="نوبت‌دهی برای خدمات دولتی و شهری"/>
+        <ServiceCard icon="information-circle" title="پشتیبانی" desc="ارتباط سریع با مرکز پشتیبانی"/>
       </div>
     </section>
   </div>
@@ -40,4 +40,8 @@
 
 <script setup>
 import ServiceCard from "~/components/ui/ServiceCard.vue"
+
+defineOptions({
+  name: 'ServicesPage'
+})
 </script>
