@@ -39,9 +39,31 @@ import SvgIcon from "~/components/ui/SvgIcon.vue"
 
 <style scoped>
 .card-action {
-  @apply glass p-6 rounded-xl flex flex-col items-center justify-center text-center cursor-pointer hover:shadow-lg transition;
+  /* glass */
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 0.75rem; /* rounded-xl */
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+
+  /* p-6 and layout */
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+.card-action:hover {
+  box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05); /* shadow-lg */
 }
 .icon-lg {
-  @apply text-primary text-4xl mb-2;
+  color: #2563eb; /* text-primary */
+  font-size: 2.25rem; /* text-4xl */
+  line-height: 2.5rem;
+  margin-bottom: 0.5rem; /* mb-2 */
 }
 </style>
