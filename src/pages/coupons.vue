@@ -243,6 +243,13 @@ definePageMeta({
   middleware: 'auth'
 })
 
+useHead({
+  title: 'کوپن‌ها - نئومسکن',
+  meta: [
+    { name: 'description', content: 'پیشنهادها و کدهای تخفیف ویژه جزیره کیش' }
+  ]
+})
+
 // Reactive state
 const isLoading = ref(false)
 const error = ref('')
@@ -368,7 +375,7 @@ const fetchCoupons = async () => {
     await new Promise(resolve => setTimeout(resolve, 1000))
     // In real app, this would fetch from API
   } catch (err) {
-    error.value = 'Failed to load coupons. Please try again.'
+    error.value = 'بارگذاری کوپن‌ها ناموفق بود. لطفاً دوباره تلاش کنید.'
   } finally {
     isLoading.value = false
   }

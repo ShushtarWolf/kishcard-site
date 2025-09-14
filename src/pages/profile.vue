@@ -39,7 +39,7 @@
               variant="soft"
               size="lg"
             >
-              Verified
+              تأیید شده
             </UBadge>
           </div>
         </div>
@@ -98,31 +98,31 @@
       <!-- Account Statistics -->
       <UCard class="glass-card">
         <template #header>
-          <h3 class="text-lg font-semibold">Account Statistics</h3>
+          <h3 class="text-lg font-semibold">آمار حساب</h3>
         </template>
 
         <div class="space-y-4">
           <div class="flex items-center justify-between">
-            <span class="text-gray-600 dark:text-gray-400">Member Since</span>
+            <span class="text-gray-600 dark:text-gray-400">عضو از تاریخ</span>
             <span class="font-medium text-gray-900 dark:text-white">
               {{ formatDate(user?.createdAt) }}
             </span>
           </div>
 
           <div class="flex items-center justify-between">
-            <span class="text-gray-600 dark:text-gray-400">Last Login</span>
+            <span class="text-gray-600 dark:text-gray-400">آخرین ورود</span>
             <span class="font-medium text-gray-900 dark:text-white">
               {{ formatDate(user?.lastLogin) }}
             </span>
           </div>
 
           <div class="flex items-center justify-between">
-            <span class="text-gray-600 dark:text-gray-400">Account Status</span>
+            <span class="text-gray-600 dark:text-gray-400">وضعیت حساب</span>
             <UBadge
               :color="user?.isVerified ? 'green' : 'yellow'"
               variant="soft"
             >
-              {{ user?.isVerified ? 'Active' : 'Pending Verification' }}
+              {{ user?.isVerified ? 'فعال' : 'در انتظار تأیید' }}
             </UBadge>
           </div>
         </div>
@@ -138,9 +138,9 @@
       <div class="space-y-4">
         <div class="flex items-center justify-between">
           <div>
-            <h4 class="font-medium text-gray-900 dark:text-white">Password</h4>
+            <h4 class="font-medium text-gray-900 dark:text-white">رمز عبور</h4>
             <p class="text-sm text-gray-600 dark:text-gray-400">
-              Last changed 3 months ago
+              آخرین تغییر ۳ ماه پیش
             </p>
           </div>
           <UButton
@@ -154,9 +154,9 @@
 
         <div class="flex items-center justify-between">
           <div>
-            <h4 class="font-medium text-gray-900 dark:text-white">Two-Factor Authentication</h4>
+            <h4 class="font-medium text-gray-900 dark:text-white">احراز هویت دو مرحله‌ای</h4>
             <p class="text-sm text-gray-600 dark:text-gray-400">
-              Add an extra layer of security to your account
+              لایه امنیتی اضافه برای حساب شما
             </p>
           </div>
           <UButton
@@ -164,7 +164,7 @@
             class="glass-button-primary"
             @click="toggle2FA"
           >
-            {{ twoFactorEnabled ? 'Disable' : 'Enable' }} 2FA
+            {{ twoFactorEnabled ? 'غیرفعال‌سازی' : 'فعال‌سازی' }} ۲FA
           </UButton>
         </div>
       </div>
@@ -382,8 +382,8 @@ const handleChangePassword = async () => {
   if (passwordForm.newPassword !== passwordForm.confirmPassword) {
     const toast = useToast()
     toast.add({
-      title: 'Password Mismatch',
-      description: 'New passwords do not match',
+      title: 'عدم تطابق رمز عبور',
+      description: 'رمزهای عبور جدید یکسان نیستند',
       color: 'red'
     })
     return
@@ -397,8 +397,8 @@ const handleChangePassword = async () => {
 
     const toast = useToast()
     toast.add({
-      title: 'Password Changed',
-      description: 'Your password has been changed successfully',
+      title: 'رمز عبور تغییر کرد',
+      description: 'رمز عبور با موفقیت تغییر یافت',
       color: 'green'
     })
 
@@ -411,8 +411,8 @@ const handleChangePassword = async () => {
   } catch (error) {
     const toast = useToast()
     toast.add({
-      title: 'Password Change Failed',
-      description: 'Please try again later',
+      title: 'تغییر رمز عبور ناموفق بود',
+      description: 'لطفاً بعداً تلاش کنید',
       color: 'red'
     })
   } finally {
@@ -425,8 +425,8 @@ const toggle2FA = () => {
   
   const toast = useToast()
   toast.add({
-    title: twoFactorEnabled.value ? '2FA Enabled' : '2FA Disabled',
-    description: `Two-factor authentication has been ${twoFactorEnabled.value ? 'enabled' : 'disabled'}`,
+    title: twoFactorEnabled.value ? '۲FA فعال شد' : '۲FA غیرفعال شد',
+    description: `احراز هویت دو مرحله‌ای ${twoFactorEnabled.value ? 'فعال' : 'غیرفعال'} شد`,
     color: twoFactorEnabled.value ? 'green' : 'orange'
   })
 }

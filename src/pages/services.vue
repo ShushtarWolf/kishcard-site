@@ -44,4 +44,11 @@ import ServiceCard from "~/components/ui/ServiceCard.vue"
 defineOptions({
   name: 'ServicesPage'
 })
+
+useHead({
+  title: 'خدمات - نئومسکن',
+  meta: [
+    { name: 'description', content: 'مجموعه خدمات مالی، گردشگری و شهروندی کیش' }
+  ]
+})
 </script>

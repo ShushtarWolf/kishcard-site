@@ -33,4 +33,11 @@ import ActivityItem from "~/components/ui/ActivityItem.vue"
 
 const auth = useAuthStore()
 const roleText = auth.role === "resident" ? "کیشوند" : "گردشگر"
+
+useHead({
+  title: 'داشبورد - نئومسکن',
+  meta: [
+    { name: 'description', content: 'نمای کلی فعالیت‌ها و میانبرهای کارت کیشوندی' }
+  ]
+})
 </script>

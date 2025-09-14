@@ -10,7 +10,7 @@
           <div class="flex items-center justify-between">
           <!-- Logo -->
           <NuxtLink to="/" class="flex items-center space-x-2 rtl:space-x-reverse">
-            <img src="/logo.png" alt="لوگوی نئومسکن" class="h-10 w-auto" />
+            <img src="/logo.png" alt="لوگوی نئومسکن" class="h-12 w-auto" />
             <span class="text-2xl font-bold text-gray-900 dark:text-white">
               {{ $t('app.name') }}
             </span>

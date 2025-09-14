@@ -33,6 +33,13 @@ function handleSelect(role: 'resident' | 'tourist') {
   }
   router.push('/home')
 }
+
+useHead({
+  title: 'نقش کاربر - نئومسکن',
+  meta: [
+    { name: 'description', content: 'انتخاب نقش کاربر برای ادامه در نئومسکن' }
+  ]
+})
 </script>
 
 <style scoped>

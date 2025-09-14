@@ -200,8 +200,8 @@ const handleLogin = async (role: 'resident' | 'tourist' | 'admin') => {
     // Show error toast
     const toast = useToast()
     toast.add({
-      title: 'Login Failed',
-      description: result.error || 'Authentication failed',
+      title: 'ورود ناموفق',
+      description: result.error || 'احراز هویت ناموفق بود',
       color: 'red'
     })
     

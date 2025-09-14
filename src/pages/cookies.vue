@@ -9,6 +9,13 @@
 
 <script setup lang="ts">
 definePageMeta({ middleware: 'auth' })
+
+useHead({
+  title: 'کوکی‌ها - نئومسکن',
+  meta: [
+    { name: 'description', content: 'اطلاعات مربوط به استفاده از کوکی‌ها در نئومسکن' }
+  ]
+})
 </script>
 
 

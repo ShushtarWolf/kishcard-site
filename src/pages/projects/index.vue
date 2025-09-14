@@ -30,4 +30,11 @@ const projects = ref([
   { id: 2, title: "مرکز خرید مدرن", category: "تجاری", progress: 90, status: "نزدیک به تکمیل" },
   { id: 3, title: "کشت و صنعت آکوآپونیک", category: "کشاورزی", progress: 30, status: "قابل سرمایه‌گذاری" }
 ])
+
+useHead({
+  title: 'پروژه‌ها - نئومسکن',
+  meta: [
+    { name: 'description', content: 'فهرست پروژه‌های سرمایه‌گذاری در جزیره کیش' }
+  ]
+})
 </script>

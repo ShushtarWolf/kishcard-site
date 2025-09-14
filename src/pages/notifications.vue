@@ -160,9 +160,9 @@
 <script setup lang="ts">
 // Set page metadata
 useHead({
-  title: 'Notifications - NeoMaskan',
+  title: 'اعلان‌ها - نئومسکن',
   meta: [
-    { name: 'description', content: 'View and manage your notifications' }
+    { name: 'description', content: 'مشاهده و مدیریت اعلان‌های شما' }
   ]
 })
 
@@ -310,11 +310,11 @@ const formatDate = (dateString: string): string => {
   const diffInHours = Math.floor((now.getTime() - date.getTime()) / (1000 * 60 * 60))
   
   if (diffInHours < 1) {
-    return 'Just now'
+    return 'همین حالا'
   } else if (diffInHours < 24) {
-    return `${diffInHours}h ago`
+    return `${diffInHours} ساعت پیش`
   } else if (diffInHours < 48) {
-    return 'Yesterday'
+    return 'دیروز'
   } else {
     return date.toLocaleDateString()
   }

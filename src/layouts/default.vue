@@ -2,7 +2,7 @@
   <div class="flex flex-col min-h-screen">
     <header class="glass flex items-center justify-between px-6 py-3 shadow-sm">
       <div class="flex items-center space-x-3 rtl:space-x-reverse">
-        <img src="/logo-virakish.png" alt="ویرا کیش" class="h-10 w-auto"/>
+        <img src="/logo-virakish.png" alt="ویرا کیش" class="h-12 w-auto"/>
         <span class="font-bold text-lg text-primary">کارت کیشوندی</span>
       </div>
 

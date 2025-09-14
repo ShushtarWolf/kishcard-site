@@ -9,6 +9,13 @@
 
 <script setup lang="ts">
 definePageMeta({ middleware: 'auth' })
+
+useHead({
+  title: 'تماس با ما - نئومسکن',
+  meta: [
+    { name: 'description', content: 'راه‌های ارتباط با تیم نئومسکن' }
+  ]
+})
 </script>
 
 

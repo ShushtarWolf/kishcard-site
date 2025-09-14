@@ -230,7 +230,7 @@
       <!-- Login Link -->
       <div class="text-center">
         <p class="text-sm text-gray-600 dark:text-gray-400">
-          Already have an account?
+          قبلاً ثبت‌نام کرده‌اید؟
           <UButton
             variant="link"
             size="sm"

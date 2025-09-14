@@ -114,7 +114,7 @@ export const useAuthStore = defineStore('auth', {
           throw new Error('Invalid identifier')
         }
       } catch (error) {
-        this.error = error instanceof Error ? error.message : 'Login failed'
+        this.error = error instanceof Error ? error.message : 'ورود ناموفق'
         return { success: false, error: this.error }
       } finally {
         this.isLoading = false

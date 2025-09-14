@@ -34,6 +34,13 @@ onMounted(() => {
     role.value = saved
   }
 })
+
+useHead({
+  title: 'خانه - نئومسکن',
+  meta: [
+    { name: 'description', content: 'داشبورد آغازین برای کاربران کیشوند و گردشگر' }
+  ]
+})
 </script>
 
 

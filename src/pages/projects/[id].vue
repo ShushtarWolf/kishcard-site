@@ -285,6 +285,13 @@ const { t, locale } = useI18n()
 const currentLocale = computed(() => locale.value)
 const projectId = computed(() => route.params.id as string)
 
+useHead(() => ({
+  title: `${t('navigation.projects')} - ${project?.value?.title || ''}`,
+  meta: [
+    { name: 'description', content: (project?.value?.description || '') as string }
+  ]
+}))
+
 // Fetch projects via useFetch from public API
 const { data, pending } = await useFetch('/api/projects.json')
 

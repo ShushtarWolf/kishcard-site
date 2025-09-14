@@ -41,7 +41,7 @@
               {{ stats.totalProjects }}
             </p>
             <p class="text-sm text-green-600 dark:text-green-400">
-              +3 new this week
+              +۳ مورد جدید این هفته
             </p>
           </div>
           <div class="w-12 h-12 bg-green-100 dark:bg-green-900 rounded-lg flex items-center justify-center">
@@ -73,13 +73,13 @@
         <div class="flex items-center justify-between">
           <div>
             <p class="text-sm font-medium text-gray-600 dark:text-gray-400">
-              Pending Approvals
+              درخواست‌های در انتظار تأیید
             </p>
             <p class="text-3xl font-bold text-gray-900 dark:text-white">
               {{ stats.pendingApprovals }}
             </p>
             <p class="text-sm text-orange-600 dark:text-orange-400">
-              Requires attention
+              نیازمند رسیدگی
             </p>
           </div>
           <div class="w-12 h-12 bg-orange-100 dark:bg-orange-900 rounded-lg flex items-center justify-center">
@@ -103,7 +103,7 @@
                 size="sm"
                 @click="navigateTo('/admin/projects')"
               >
-                View All
+                مشاهده همه
               </UButton>
             </div>
           </template>
@@ -158,7 +158,7 @@
                 size="sm"
                 @click="navigateTo('/admin/transactions')"
               >
-                View All
+                مشاهده همه
               </UButton>
             </div>
           </template>
@@ -452,8 +452,8 @@ const getAlertIcon = (type: string): string => {
 const approveProject = async (projectId: string) => {
   const toast = useToast()
   toast.add({
-    title: 'Project Approved',
-    description: 'The project has been approved successfully',
+    title: 'پروژه تأیید شد',
+    description: 'پروژه با موفقیت تأیید شد',
     color: 'green'
   })
 
