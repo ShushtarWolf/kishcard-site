@@ -471,10 +471,7 @@ body{
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
-/* Add padding to main content to account for fixed header */
-main {
-  padding-top: 80px;
-}
+/* حذف padding-top سراسری برای جلوگیری از تداخل با لایه‌بندی صفحات */
 
 /* Travel App Section Backgrounds */
 .section-bg {
