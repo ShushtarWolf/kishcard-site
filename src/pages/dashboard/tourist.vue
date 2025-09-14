@@ -26,7 +26,7 @@
     <div class="glass p-6 rounded-2xl shadow-md">
       <h3 class="font-semibold mb-2">دستیار هوشمند سفر</h3>
       <p class="text-sm text-neutral mb-3">برنامه سفر اختصاصی خودت رو با کمک هوش مصنوعی بساز.</p>
-      <NuxtLink to="/tour/ai-planner" class="btn-primary px-4 py-2 rounded-md">شروع کن</NuxtLink>
+      <UButton to="/tour/ai-planner" color="primary" size="md" class="rounded-md">شروع کن</UButton>
     </div>
   </div>
 </template>
