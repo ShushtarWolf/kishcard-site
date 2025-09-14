@@ -78,7 +78,10 @@ export default defineNuxtConfig({
 
   // CSS Configuration
   css: [
-    '@/assets/css/main.css'
+    '@/assets/css/main.css',
+    '@/styles/liquid-tokens.css',
+    '@/styles/liquid-ui.css',
+    '@/styles/glass.css'
   ],
 
   // App Configuration

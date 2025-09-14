@@ -6,9 +6,10 @@ import containerQueries from "@tailwindcss/container-queries"
 export default {
   content: [
     "./src/**/*.{vue,js,ts,jsx,tsx,mdx}",
-    "./components/**/*.{vue,js,ts}",
-    "./layouts/**/*.vue",
-    "./pages/**/*.vue",
+    "./src/components/**/*.{vue,js,ts}",
+    "./src/layouts/**/*.{vue,js,ts}",
+    "./src/pages/**/*.{vue,js,ts}",
+    "./app/**/*.{vue,js,ts}",
   ],
   theme: {
     extend: {
