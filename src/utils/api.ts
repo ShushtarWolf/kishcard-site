@@ -29,8 +29,6 @@ async function apiFetch<T>(endpoint: string): Promise<ApiResponse<T>> {
       success: true
     }
   } catch (error) {
-    console.error(`API Error fetching ${endpoint}:`, error)
-    
     return {
       data: null as T,
       success: false,

@@ -198,7 +198,6 @@ export const useFormValidation = () => {
         await submitFunction(formData)
         return true
       } catch (error) {
-        console.error('Form submission error:', error)
         return false
       } finally {
         isSubmitting.value = false

@@ -245,7 +245,7 @@ const loadNotifications = async (pageNum = 1) => {
     page.value = pageNum
 
   } catch (error) {
-    console.error('Error loading notifications:', error)
+    hasMore.value = false
   } finally {
     loading.value = false
     loadingMore.value = false

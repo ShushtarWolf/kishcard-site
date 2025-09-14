@@ -19,7 +19,6 @@ export const useSegmentedControl = () => {
 
     const container = document.querySelector(selector)
     if (!container) {
-      console.warn(`Segmented control not found: ${selector}`)
       return null
     }
 
@@ -28,7 +27,6 @@ export const useSegmentedControl = () => {
     const buttons = container.querySelectorAll('.lg-seg-button')
 
     if (!track || !thumb || buttons.length === 0) {
-      console.warn(`Invalid segmented control structure: ${selector}`)
       return null
     }
 

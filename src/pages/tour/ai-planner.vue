@@ -6,7 +6,8 @@
 </template>
 
 <script setup lang="ts">
-import AiTripPlanner from '~/components/travel/AiTripPlanner.vue'
+import { defineAsyncComponent } from 'vue'
+const AiTripPlanner = defineAsyncComponent(() => import('~/components/travel/AiTripPlanner.vue'))
 
 useHead({
   title: 'برنامه‌ریز هوشمند سفر - نئومسکن',
