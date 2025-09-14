@@ -14,7 +14,7 @@
     <UCard class="glass-card">
       <div class="flex items-center space-x-6 rtl:space-x-reverse">
         <UAvatar
-          :alt="user?.firstName || 'User'"
+          :alt="user?.firstName || 'کاربر'"
           size="xl"
           :icon="getUserIcon(user?.role)"
         />

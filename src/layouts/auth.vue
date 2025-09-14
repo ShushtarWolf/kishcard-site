@@ -10,24 +10,13 @@
           <div class="flex items-center justify-between">
           <!-- Logo -->
           <NuxtLink to="/" class="flex items-center space-x-2 rtl:space-x-reverse">
-            <img src="/logo.png" alt="NeoMaskan Logo" class="h-10 w-auto" />
+            <img src="/logo.png" alt="لوگوی نئومسکن" class="h-10 w-auto" />
             <span class="text-2xl font-bold text-gray-900 dark:text-white">
               {{ $t('app.name') }}
             </span>
           </NuxtLink>
 
-          <!-- Language Toggle -->
-          <UButton
-            variant="ghost"
-            size="sm"
-            @click="toggleLanguage"
-            class="text-gray-600 dark:text-gray-400"
-          >
-            <template #leading>
-              <SvgIcon name="language" :size="16" />
-            </template>
-            {{ currentLocale === 'fa' ? 'EN' : 'فا' }}
-          </UButton>
+          
           </div>
         </div>
       </div>
@@ -84,9 +73,6 @@
 const { $i18n } = useNuxtApp()
 const route = useRoute()
 
-// Computed properties
-const currentLocale = computed(() => $i18n.locale.value)
-
 const pageTitle = computed(() => {
   if (route.path.includes('/login')) {
     return $i18n.t('auth.login')
@@ -105,26 +91,7 @@ const pageSubtitle = computed(() => {
   return $i18n.t('app.description')
 })
 
-// Methods
-const toggleLanguage = () => {
-  const newLocale = currentLocale.value === 'en' ? 'fa' : 'en'
-  $i18n.setLocale(newLocale)
-  
-  // Update document direction
-  if (process.client) {
-    document.documentElement.dir = newLocale === 'fa' ? 'rtl' : 'ltr'
-    document.documentElement.lang = newLocale
-  }
-}
-
-// Lifecycle
-onMounted(() => {
-  // Set initial document direction
-  if (process.client) {
-    document.documentElement.dir = currentLocale.value === 'fa' ? 'rtl' : 'ltr'
-    document.documentElement.lang = currentLocale.value
-  }
-})
+// No language toggle: Farsi-only
 </script>
 
 <style scoped>

@@ -7,7 +7,7 @@
           <!-- Logo -->
           <div class="flex items-center">
             <NuxtLink to="/admin" class="flex items-center space-x-2 rtl:space-x-reverse">
-              <img src="/logo.png" alt="NeoMaskan Admin Logo" class="h-8 w-auto" />
+              <img src="/logo.png" alt="لوگوی مدیریت نئومسکن" class="h-8 w-auto" />
               <span class="text-xl font-bold text-gray-900 dark:text-white">
                 {{ $t('admin.title') }}
               </span>

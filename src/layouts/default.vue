@@ -23,7 +23,7 @@
           <option value="tourist">گردشگر</option>
         </select>
 
-        <button @click="toggleLang" class="btn-secondary text-sm px-3 py-1 rounded-md">فارسی</button>
+        
       </div>
     </header>
 
@@ -62,11 +62,7 @@ const switchRole = () => {
   router.push("/")
 }
 
-const toggleLang = () => {
-  const lang = localStorage.getItem("lang") === "fa" ? "en" : "fa"
-  localStorage.setItem("lang", lang)
-  location.reload()
-}
+// Farsi-only: removed language toggle
 </script>
 
 

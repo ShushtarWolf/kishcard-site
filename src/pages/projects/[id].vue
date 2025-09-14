@@ -51,7 +51,7 @@
           <img
             v-if="project.images && project.images.length"
             :src="project.images[0]"
-            :alt="currentLocale === 'fa' ? project.title : project.titleEn"
+            :alt="project.title"
             class="w-full h-56 md:h-80 object-cover"
           />
           <div v-else class="w-full h-56 md:h-80 bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
@@ -169,7 +169,7 @@
                             <p class="font-medium text-gray-900 dark:text-white truncate">
                               {{ getFileName(doc) }}
                             </p>
-                            <p class="text-sm text-gray-500">PDF</p>
+                            <p class="text-sm text-gray-500">{{ $t('projects.pdf') }}</p>
                           </div>
                         </div>
                         <UButton variant="outline" size="sm" @click="downloadDocument(doc)">
