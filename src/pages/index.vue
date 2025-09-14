@@ -1,9 +1,9 @@
 <template>
   <main class="max-w-5xl mx-auto py-16 px-6" dir="rtl">
-    <header class="text-center mb-12">
+    <div class="text-center mb-12">
       <h1 class="text-2xl font-bold text-sky-700">نقش خود را انتخاب کنید</h1>
       <p class="text-slate-500 mt-2">برای ادامه، یکی از نقش‌های زیر را انتخاب کنید</p>
-    </header>
+    </div>
     <section class="grid md:grid-cols-2 gap-8">
       <div class="bg-white rounded-2xl shadow p-8 flex flex-col items-center text-center hover:shadow-lg transition">
         <div class="h-16 w-16 bg-sky-100 text-sky-600 rounded-full grid place-items-center text-2xl">🏠</div>

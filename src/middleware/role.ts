@@ -1,16 +1,25 @@
-export default defineNuxtRouteMiddleware((to, from) => {
-  const { isAuthenticated, user } = useAuthStore()
+export default defineNuxtRouteMiddleware((to) => {
+  const auth = useAuthStore()
 
-  if (!isAuthenticated) {
+  // Optional auth gate if pages still rely on 'auth' middleware
+  if (to.meta.middleware === 'auth' && !auth.isAuthenticated) {
     return navigateTo('/auth/login')
   }
 
-  // Check if route requires specific role
-  const requiredRole = to.meta.role as string
-  if (requiredRole && user?.role !== requiredRole) {
-    throw createError({
-      statusCode: 403,
-      statusMessage: `Access denied. ${requiredRole} role required.`
-    })
+  // Unified role-based redirect for dashboard entry points
+  const path = to.path
+  const isDashboardRoot = path === '/dashboard' || path === '/'
+
+  if (process.client && isDashboardRoot) {
+    const roleFromUser = auth.user?.role
+    const roleFromLocal = localStorage.getItem('neomaskan_selected_role') || localStorage.getItem('userRole')
+    const finalRole = (roleFromUser || roleFromLocal) as 'resident' | 'tourist' | null
+
+    if (finalRole === 'resident') {
+      return navigateTo('/dashboard/resident')
+    }
+    if (finalRole === 'tourist') {
+      return navigateTo('/dashboard/tourist')
+    }
   }
 })

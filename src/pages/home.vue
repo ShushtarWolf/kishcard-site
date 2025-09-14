@@ -1,28 +1,5 @@
 <template>
   <div class="min-h-screen" dir="rtl">
-    <!-- Header -->
-    <header class="w-full bg-white shadow-md flex items-center justify-between px-6 py-3">
-      <NuxtLink to="/" class="flex items-center gap-2">
-        <img src="/logo.png" alt="Vira Kish" class="h-8 w-auto">
-        <span class="font-bold text-lg text-gray-700">کارت کیشوندی</span>
-      </NuxtLink>
-      <nav class="hidden md:flex gap-6 text-gray-700">
-        <NuxtLink to="/dashboard" class="hover:text-blue-600">داشبورد</NuxtLink>
-        <template v-if="role==='resident'">
-          <NuxtLink to="/projects" class="hover:text-blue-600">پروژه‌ها</NuxtLink>
-          <NuxtLink to="/services" class="hover:text-blue-600">خدمات</NuxtLink>
-          <NuxtLink to="/wallet" class="hover:text-blue-600">کیف پول</NuxtLink>
-          <NuxtLink to="/profile" class="hover:text-blue-600">پروفایل</NuxtLink>
-        </template>
-        <template v-else>
-          <NuxtLink to="/services" class="hover:text-blue-600">خدمات</NuxtLink>
-          <NuxtLink to="/reservations" class="hover:text-blue-600">رزروها</NuxtLink>
-          <NuxtLink to="/profile" class="hover:text-blue-600">پروفایل</NuxtLink>
-        </template>
-      </nav>
-    </header>
-
-    <!-- Content -->
     <main class="max-w-7xl mx-auto px-6 py-12">
       <div v-if="role==='resident'">
         <h1 class="text-2xl font-bold text-sky-700">به داشبورد کیشوند خوش آمدید</h1>
@@ -44,22 +21,18 @@
       </div>
     </main>
 
-    <!-- Footer: uses global layout footer -->
   </div>
 </template>
 
 <script setup lang="ts">
-const router = useRouter()
 const role = ref<'resident' | 'tourist'>('tourist')
 
 onMounted(() => {
   if (!process.client) return
   const saved = localStorage.getItem('userRole') as 'resident' | 'tourist' | null
-  if (!saved) {
-    router.push('/role')
-    return
+  if (saved) {
+    role.value = saved
   }
-  role.value = saved
 })
 </script>
 

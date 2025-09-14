@@ -1,14 +1,11 @@
 <template>
   <div class="flex flex-col min-h-screen">
-    <!-- Header -->
     <header class="glass flex items-center justify-between px-6 py-3 shadow-sm">
-      <!-- Logo -->
       <div class="flex items-center space-x-3">
         <img src="/logo-virakish.png" alt="ویرا کیش" class="h-10 w-auto"/>
         <span class="font-bold text-lg text-primary">کارت کیشوندی</span>
       </div>
 
-      <!-- Navigation -->
       <nav class="hidden md:flex space-x-6 text-neutral">
         <NuxtLink to="/" class="hover:text-primary transition">خانه</NuxtLink>
         <NuxtLink to="/services" class="hover:text-primary transition">خدمات</NuxtLink>
@@ -16,9 +13,7 @@
         <NuxtLink to="/contact" class="hover:text-primary transition">ارتباط</NuxtLink>
       </nav>
 
-      <!-- Actions -->
       <div class="flex items-center space-x-4">
-        <!-- Role switch -->
         <select
           v-model="role"
           @change="switchRole"
@@ -28,17 +23,14 @@
           <option value="tourist">گردشگر</option>
         </select>
 
-        <!-- Language -->
-        <button @click="toggleLang" class="btn-secondary text-sm px-3 py-1 rounded-md">FA | EN</button>
+        <button @click="toggleLang" class="btn-secondary text-sm px-3 py-1 rounded-md">فارسی</button>
       </div>
     </header>
 
-    <!-- Page Content -->
     <main class="flex-1">
       <slot />
     </main>
 
-    <!-- Footer -->
     <footer class="glass mt-10 px-6 py-6 text-center text-sm text-neutral">
       <div class="flex flex-col md:flex-row items-center justify-between">
         <p class="mb-3 md:mb-0">© 2025 ویرا کیش - تمامی حقوق محفوظ است</p>
@@ -53,14 +45,20 @@
 </template>
 
 <script setup>
-import { ref } from "vue"
+import { ref, onMounted } from "vue"
 import { useRouter } from "vue-router"
 
 const router = useRouter()
-const role = ref(localStorage.getItem("userRole") || "resident")
+const role = ref('resident')
+
+onMounted(() => {
+  if (!process.client) return
+  role.value = localStorage.getItem("userRole") || "resident"
+})
 
 const switchRole = () => {
   localStorage.setItem("userRole", role.value)
+  localStorage.setItem("neomaskan_selected_role", role.value)
   router.push("/")
 }
 
@@ -70,3 +68,5 @@ const toggleLang = () => {
   location.reload()
 }
 </script>
+
+

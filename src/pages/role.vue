@@ -1,30 +1,5 @@
 <template>
   <div class="bg-gradient-to-b from-blue-50 to-white min-h-screen flex flex-col" dir="rtl">
-    <!-- Header -->
-    <header class="w-full bg-white shadow-sm">
-      <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-        <div class="flex items-center space-x-2">
-          <img src="/logo.png" alt="ویرا کیش" class="h-8" />
-          <span class="font-bold text-gray-700">کارت کیشوندی</span>
-        </div>
-        <nav class="hidden md:flex space-x-6 text-gray-600">
-          <a href="#" class="hover:text-blue-600">داشبورد</a>
-          <a href="#" class="hover:text-blue-600">پروژه‌ها</a>
-          <a href="#" class="hover:text-blue-600">خدمات</a>
-          <a href="#" class="hover:text-blue-600">کیف پول</a>
-          <a href="#" class="hover:text-blue-600">پروفایل</a>
-        </nav>
-        <div class="flex items-center space-x-4">
-          <button class="text-sm border rounded px-2 py-1">FA | EN</button>
-          <button class="relative">
-            <span class="material-icons text-gray-600">notifications</span>
-            <span class="absolute -top-1 -right-1 bg-red-500 w-3 h-3 rounded-full"></span>
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <!-- Role Selection -->
     <main class="flex-grow flex flex-col justify-center items-center text-center py-16">
       <h1 class="text-2xl font-bold text-gray-800 mb-2">نقش خود را انتخاب کنید</h1>
       <p class="text-gray-500 mb-10">برای ادامه، یکی از نقش‌های زیر را انتخاب کنید</p>
@@ -67,18 +42,6 @@ useHead({
     { charset: 'UTF-8' },
     { name: 'viewport', content: 'width=device-width, initial-scale=1.0' }
   ],
-  link: [
-    // Google Material Icons
-    { rel: 'stylesheet', href: 'https://fonts.googleapis.com/icon?family=Material+Icons' },
-    // Vazir font
-    { rel: 'stylesheet', href: 'https://cdn.fontcdn.ir/Font/Vazir/Vazir.css' }
-  ],
-  script: [
-    // Tailwind via CDN
-    { src: 'https://cdn.tailwindcss.com', defer: false }
-  ],
-  bodyAttrs: {
-    style: 'font-family: Vazir, sans-serif;'
-  }
+  link: []
 })
 </script>
