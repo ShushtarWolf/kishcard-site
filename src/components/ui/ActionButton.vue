@@ -11,11 +11,11 @@
 </template>
 
 <script setup lang="ts">
+import SvgIcon from "~/components/ui/SvgIcon.vue"
+
 interface Props {
   icon: string
   label: string
 }
-const props = defineProps<Props>()
-
-import SvgIcon from "~/components/ui/SvgIcon.vue"
+defineProps<Props>()
 </script>

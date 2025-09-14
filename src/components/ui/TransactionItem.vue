@@ -14,17 +14,27 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from vue
+import { computed } from 'vue'
 import SvgIcon from "~/components/ui/SvgIcon.vue"
 
 interface Props {
   icon: string
   title: string
   amount: string
-  type?: success | danger
+  type?: 'success' | 'danger'
   daysAgo?: number
 }
 const props = defineProps<Props>()
 
 const amountClass = computed(() =>
-  props.type === success ? text-green-600
+  props.type === 'success' ? 'text-green-600 dark:text-green-400 font-bold' : 'text-red-600 dark:text-red-400 font-bold'
+)
+
+const iconWrapperClass = computed(() =>
+  props.type === 'success'
+    ? 'bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-400'
+    : 'bg-red-100 dark:bg-red-900 text-red-600 dark:text-red-400'
+)
+
+const relativeTime = computed(() => `${props.daysAgo ?? 2} روز پیش`)
+</script>
