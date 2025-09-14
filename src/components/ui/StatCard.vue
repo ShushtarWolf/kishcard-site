@@ -7,17 +7,16 @@
 </template>
 
 <script setup>
-defineProps({
+import { useRouter } from "vue-router"
+import SvgIcon from "~/components/ui/SvgIcon.vue"
+
+const props = defineProps({
   icon: String,
   title: String,
   value: String,
   link: String
 })
 
-import { useRouter } from "vue-router"
-import SvgIcon from "~/components/ui/SvgIcon.vue"
-
-const props = defineProps(["link"])
 const router = useRouter()
 const goTo = () => {
   if (props.link) router.push(props.link)

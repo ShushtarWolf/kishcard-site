@@ -9,12 +9,13 @@
 </template>
 
 <script setup>
+import SvgIcon from "~/components/ui/SvgIcon.vue"
+
 defineProps({
   icon: String,
   text: String,
   time: String
 })
-import SvgIcon from "~/components/ui/SvgIcon.vue"
 </script>
 
 <style scoped>
