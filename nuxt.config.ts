@@ -17,43 +17,12 @@ export default defineNuxtConfig({
   // PWA Configuration
   pwa: {
     registerType: 'autoUpdate',
-    devOptions: {
-      enabled: false
-    },
-    workbox: {
-      navigateFallback: '/',
-      globPatterns: ['**/*.{js,css,html,png,svg,ico}'],
-      runtimeCaching: [
-        {
-          urlPattern: ({ request }) => request.mode === 'navigate',
-          handler: 'NetworkFirst',
-          options: {
-            cacheName: 'pages',
-            expiration: { maxEntries: 50, maxAgeSeconds: 604800 }
-          }
-        },
-        {
-          urlPattern: /\.(?:js|css)$/,
-          handler: 'StaleWhileRevalidate',
-          options: { cacheName: 'assets' }
-        },
-        {
-          urlPattern: /\.(?:png|svg|ico|jpg|jpeg|gif|webp)$/,
-          handler: 'CacheFirst',
-          options: {
-            cacheName: 'images',
-            expiration: { maxEntries: 100, maxAgeSeconds: 2592000 }
-          }
-        }
-      ]
-    },
-    client: {
-      installPrompt: true,
-    },
+    devOptions: { enabled: false },
     manifest: {
-      name: 'نئومسکن - کارت شهروندی کیش',
-      short_name: 'نئومسکن',
+      name: 'کارت کیشوندی',
+      short_name: 'KishCard',
       description: 'پلتفرم جامع برای ساکنان و بازدیدکنندگان جزیره کیش',
+      lang: 'fa',
       theme_color: '#0ea5e9',
       background_color: '#ffffff',
       display: 'standalone',
@@ -61,18 +30,25 @@ export default defineNuxtConfig({
       scope: '/',
       start_url: '/',
       icons: [
-        {
-          src: '/icon-192x192.png',
-          sizes: '192x192',
-          type: 'image/png'
-        },
-        {
-          src: '/icon-512x512.png',
-          sizes: '512x512',
-          type: 'image/png'
-        }
+        { src: '/icon-192x192.png', sizes: '192x192', type: 'image/png' },
+        { src: '/icon-512x512.png', sizes: '512x512', type: 'image/png' }
       ]
-    }
+    },
+    workbox: {
+      navigateFallback: '/',
+      globPatterns: ['**/*.{js,css,html,png,svg,ico,json}'],
+      runtimeCaching: [
+        {
+          urlPattern: ({ request }) => request.mode === 'navigate',
+          handler: 'NetworkFirst',
+          options: { cacheName: 'pages', expiration: { maxEntries: 50, maxAgeSeconds: 604800 } }
+        },
+        { urlPattern: /\.(?:js|css)$/ , handler: 'StaleWhileRevalidate', options: { cacheName: 'assets' } },
+        { urlPattern: /\.(?:png|svg|ico|jpg|jpeg|gif|webp)$/, handler: 'CacheFirst', options: { cacheName: 'images', expiration: { maxEntries: 100, maxAgeSeconds: 2592000 } } },
+        { urlPattern: /\/api\//, handler: 'NetworkFirst', options: { cacheName: 'api', expiration: { maxEntries: 50, maxAgeSeconds: 300 } } }
+      ]
+    },
+    client: { installPrompt: true }
   },
 
   // i18n Configuration (single-language: Farsi)

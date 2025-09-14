@@ -57,8 +57,15 @@
   </main>
 </template>
 
-<script setup>
-// Demo-only static page (no logic yet)
+<script setup lang="ts">
+import { useHead } from '#imports'
+
+useHead({
+  title: 'مشاور هوشمند نئومسکن',
+  meta: [
+    { name: 'description', content: 'راهنمای هوشمند سرمایه‌گذاری برای کیشوندان' }
+  ]
+})
 </script>
 
 

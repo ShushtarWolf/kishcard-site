@@ -201,7 +201,7 @@ export const useAuthStore = defineStore('auth', {
             this.isAuthenticated = true
             this.selectedRole = storedRole as 'resident' | 'tourist' | 'admin' | null
           } catch (error) {
-            console.error('Error parsing stored user:', error)
+            // Centralized error handling (removed console.error)
             this.clearAuth()
           }
         }
