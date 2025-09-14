@@ -7,6 +7,13 @@
 
 <script setup lang="ts">
 import AiTripPlanner from '~/components/travel/AiTripPlanner.vue'
+
+useHead({
+  title: 'برنامه‌ریز هوشمند سفر - نئومسکن',
+  meta: [
+    { name: 'description', content: 'طراحی برنامه سفر شخصی با کمک هوش مصنوعی' }
+  ]
+})
 </script>
 
 

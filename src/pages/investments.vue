@@ -55,10 +55,10 @@
       <div v-if="userInvestments.length === 0" class="text-center py-12">
         <SvgIcon name="building-office" :size="64" class="text-gray-400 mx-auto mb-4" />
         <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">
-          No investments yet
+          هنوز سرمایه‌گذاری‌ای انجام نشده
         </h3>
         <p class="text-gray-600 dark:text-gray-400 mb-6">
-          Start investing in real estate projects to build your portfolio.
+          برای ساخت پرتفوی خود، سرمایه‌گذاری را آغاز کنید.
         </p>
         <UButton class="glass-button-primary" @click="navigateTo('/projects')">
           {{ $t('projects.browseProjects') }}
@@ -121,7 +121,7 @@
                 variant="soft"
                 size="lg"
               >
-                {{ investment.status }}
+                {{ getStatusLabel(investment.status) }}
               </UBadge>
             </div>
           </div>
@@ -167,10 +167,10 @@
       <div class="text-center py-8">
         <SvgIcon name="arrow-path" :size="64" class="text-gray-400 mx-auto mb-4" />
         <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">
-          Trade Your Sukuk
+          معامله صکوک شما
         </h3>
         <p class="text-gray-600 dark:text-gray-400 mb-6">
-          Buy and sell sukuk units in the secondary market for liquidity.
+          خرید و فروش واحدهای صکوک در بازار ثانویه برای نقدشوندگی.
         </p>
         <UButton class="glass-button-primary" @click="navigateTo('/investments/secondary-market')">
           {{ $t('investments.secondaryMarket') }}
@@ -185,6 +185,13 @@
 // Set page metadata
 definePageMeta({
   middleware: 'auth'
+})
+
+useHead({
+  title: 'سرمایه‌گذاری‌ها - نئومسکن',
+  meta: [
+    { name: 'description', content: 'پرتفوی سرمایه‌گذاری، بازدهی و بازار ثانویه' }
+  ]
 })
 
 // Stores
@@ -241,5 +248,14 @@ const getStatusColor = (status: string): string => {
     cancelled: 'red'
   }
   return colors[status] || 'gray'
+}
+
+const getStatusLabel = (status: string): string => {
+  const labels: Record<string, string> = {
+    active: 'فعال',
+    completed: 'تکمیل‌شده',
+    cancelled: 'لغوشده'
+  }
+  return labels[status] || status
 }
 </script>

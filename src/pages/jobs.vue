@@ -339,6 +339,13 @@ definePageMeta({
   middleware: 'auth'
 })
 
+useHead({
+  title: 'فرصت‌های شغلی - نئومسکن',
+  meta: [
+    { name: 'description', content: 'جستجو و ثبت آگهی‌های شغلی در کیش' }
+  ]
+})
+
 // Reactive state
 const isLoading = ref(false)
 const showJobDetailsModal = ref(false)
@@ -492,7 +499,7 @@ const filteredJobs = computed(() => {
 
 // Utility functions
 const formatSalary = (salary: string): string => {
-  return `${salary} Rial`
+  return `${salary} ریال`
 }
 
 const formatDate = (dateString: string): string => {

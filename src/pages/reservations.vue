@@ -39,7 +39,7 @@
             {{ category.name }}
           </h3>
           <p class="text-sm text-gray-600 dark:text-gray-400">
-            {{ category.count }} available
+            {{ category.count }} مورد موجود
           </p>
         </div>
       </UCard>
@@ -54,10 +54,10 @@
       <div v-if="myReservations.length === 0" class="text-center py-12">
         <SvgIcon name="calendar" :size="64" class="text-gray-400 mx-auto mb-4" />
         <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">
-          No reservations yet
+          هنوز رزروی ندارید
         </h3>
         <p class="text-gray-600 dark:text-gray-400 mb-6">
-          Make your first reservation to get started.
+          برای شروع، اولین رزرو خود را ثبت کنید.
         </p>
         <UButton class="glass-button-primary" @click="showMakeReservationModal = true">
           {{ $t('reservations.makeReservation') }}
@@ -102,7 +102,7 @@
                 variant="soft"
                 size="lg"
               >
-                {{ reservation.status }}
+                {{ getReservationStatusLabel(reservation.status) }}
               </UBadge>
               <div class="mt-2">
                 <UButton
@@ -206,11 +206,11 @@
         </template>
 
         <div class="text-center py-8">
-          <div class="w-48 h-48 mx-auto mb-4 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center">
+          <div class="w-48 h-48 mx-auto mb-4 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center" role="img" aria-label="نمایش کد QR رزرو">
             <SvgIcon name="qr-code" :size="96" class="text-gray-400" />
           </div>
           <p class="text-sm text-gray-600 dark:text-gray-400">
-            Show this QR code at the venue for verification
+            این کد QR را در محل برای تأیید نشان دهید
           </p>
         </div>
       </UCard>
@@ -223,6 +223,13 @@
 // Set page metadata
 definePageMeta({
   middleware: 'auth'
+})
+
+useHead({
+  title: 'رزروها - نئومسکن',
+  meta: [
+    { name: 'description', content: 'رزرو جاذبه‌ها و خدمات گردشگری در کیش' }
+  ]
 })
 
 // Reactive state
@@ -341,6 +348,15 @@ const getStatusColor = (status: string): string => {
     cancelled: 'red'
   }
   return colors[status] || 'gray'
+}
+
+const getReservationStatusLabel = (status: string): string => {
+  const labels: Record<string, string> = {
+    confirmed: 'تأیید شده',
+    pending: 'در انتظار',
+    cancelled: 'لغو شده'
+  }
+  return labels[status] || status
 }
 
 // Methods

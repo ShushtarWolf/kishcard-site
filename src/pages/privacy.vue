@@ -9,6 +9,13 @@
 
 <script setup lang="ts">
 definePageMeta({ middleware: 'auth' })
+
+useHead({
+  title: 'حریم خصوصی - نئومسکن',
+  meta: [
+    { name: 'description', content: 'سیاست‌ها و رویه‌های حریم خصوصی در نئومسکن' }
+  ]
+})
 </script>
 
 

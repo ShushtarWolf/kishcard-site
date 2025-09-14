@@ -35,6 +35,13 @@
 
 <script setup>
 import SvgIcon from "~/components/ui/SvgIcon.vue"
+
+useHead({
+  title: 'داشبورد کیشوند - نئومسکن',
+  meta: [
+    { name: 'description', content: 'میانبرها و وضعیت خدمات برای کیشوند' }
+  ]
+})
 </script>
 
 <style scoped>

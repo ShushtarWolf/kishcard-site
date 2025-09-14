@@ -343,6 +343,13 @@ definePageMeta({
   middleware: 'auth'
 })
 
+useHead({
+  title: 'کیف پول - نئومسکن',
+  meta: [
+    { name: 'description', content: 'مدیریت موجودی، تراکنش‌ها و برداشت/واریز' }
+  ]
+})
+
 // Stores
 const { 
   balance, 

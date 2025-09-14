@@ -9,6 +9,13 @@
 
 <script setup lang="ts">
 definePageMeta({ middleware: 'auth' })
+
+useHead({
+  title: 'شرایط استفاده - نئومسکن',
+  meta: [
+    { name: 'description', content: 'شرایط و قوانین استفاده از خدمات نئومسکن' }
+  ]
+})
 </script>
 
 

@@ -33,6 +33,13 @@
 
 <script setup>
 import SvgIcon from "~/components/ui/SvgIcon.vue"
+
+useHead({
+  title: 'داشبورد گردشگر - نئومسکن',
+  meta: [
+    { name: 'description', content: 'میانبرها و پیشنهادهای سفر برای گردشگر' }
+  ]
+})
 </script>
 
 <style scoped>
