@@ -19,7 +19,7 @@
             <input id="monthly" type="number" inputmode="numeric" class="w-full h-11 rounded-lg border px-3 focus:outline-none focus:ring-2 focus:ring-sky-500" placeholder="مثلاً ۳۰,۰۰۰,۰۰۰" />
           </div>
         </div>
-        <button type="button" class="h-11 w-full rounded-lg bg-sky-600 text-white font-bold hover:bg-sky-700">دریافت برنامه پیشنهادی</button>
+        <UButton type="button" color="sky" class="h-11 w-full rounded-lg font-bold">دریافت برنامه پیشنهادی</UButton>
       </form>
     </section>
 
@@ -36,7 +36,7 @@
           <p class="text-sm text-slate-600 flex-1">
             با پرداخت ماهانه ۳۰ میلیون و سرمایه اولیه، می‌توانید ۵۰ متر در پروژه «مجتمع مسکونی کیش» بخرید. اجاره دریافتی از واحد به اقساط اضافه می‌شود و زمان خانه‌دار شدن شما را کوتاه‌تر می‌کند.
           </p>
-          <button class="mt-4 h-11 min-h-[44px] rounded-lg bg-green-600 text-white font-bold hover:bg-green-700">مشاهده جزئیات</button>
+          <UButton color="green" class="mt-4 h-11 min-h-[44px] rounded-lg font-bold">مشاهده جزئیات</UButton>
         </article>
 
         <!-- Card 2 -->
@@ -50,7 +50,7 @@
             <li>۷۰٪ → خرید متراژ پروژه مسکونی</li>
             <li>سود اجاره و اوراق → بازپرداخت سریع‌تر</li>
           </ul>
-          <button class="mt-4 h-11 min-h-[44px] rounded-lg bg-blue-600 text-white font-bold hover:bg-blue-700">مشاهده جزئیات</button>
+          <UButton color="blue" class="mt-4 h-11 min-h-[44px] rounded-lg font-bold">مشاهده جزئیات</UButton>
         </article>
       </div>
     </section>

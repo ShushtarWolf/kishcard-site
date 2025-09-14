@@ -1,6 +1,6 @@
 <template>
   <li class="flex items-center justify-between p-4 rounded-xl bg-white/10 backdrop-blur-lg">
-    <div class="flex items-center space-x-3 space-x-reverse">
+    <div class="flex items-center space-x-3 rtl:space-x-reverse">
       <SvgIcon :name="icon" class="icon-md"/>
       <span class="font-medium">{{ text }}</span>
     </div>

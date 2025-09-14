@@ -1,19 +1,19 @@
 <template>
   <div class="flex flex-col min-h-screen">
     <header class="glass flex items-center justify-between px-6 py-3 shadow-sm">
-      <div class="flex items-center space-x-3">
+      <div class="flex items-center space-x-3 rtl:space-x-reverse">
         <img src="/logo-virakish.png" alt="ویرا کیش" class="h-10 w-auto"/>
         <span class="font-bold text-lg text-primary">کارت کیشوندی</span>
       </div>
 
-      <nav class="hidden md:flex space-x-6 text-neutral">
+      <nav class="hidden md:flex space-x-6 rtl:space-x-reverse text-neutral">
         <NuxtLink to="/" class="hover:text-primary transition">خانه</NuxtLink>
         <NuxtLink to="/services" class="hover:text-primary transition">خدمات</NuxtLink>
         <NuxtLink to="/projects" class="hover:text-primary transition">پروژه‌ها</NuxtLink>
         <NuxtLink to="/contact" class="hover:text-primary transition">ارتباط</NuxtLink>
       </nav>
 
-      <div class="flex items-center space-x-4">
+      <div class="flex items-center space-x-4 rtl:space-x-reverse">
         <select
           v-model="role"
           @change="switchRole"
@@ -34,7 +34,7 @@
     <footer class="glass mt-10 px-6 py-6 text-center text-sm text-neutral">
       <div class="flex flex-col md:flex-row items-center justify-between">
         <p class="mb-3 md:mb-0">© 2025 ویرا کیش - تمامی حقوق محفوظ است</p>
-        <div class="flex space-x-6">
+        <div class="flex space-x-6 rtl:space-x-reverse">
           <NuxtLink to="/privacy" class="hover:text-primary">حریم خصوصی</NuxtLink>
           <NuxtLink to="/terms" class="hover:text-primary">شرایط استفاده</NuxtLink>
           <NuxtLink to="/faq" class="hover:text-primary">سوالات متداول</NuxtLink>

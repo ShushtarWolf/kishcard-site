@@ -44,10 +44,9 @@
           </select>
         </div>
         <div class="md:col-span-2">
-          <button type="submit"
-                  class="h-12 w-full rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-bold shadow hover:scale-[1.01] transition">
+          <UButton type="submit" class="h-12 w-full rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-bold shadow hover:scale-[1.01] transition">
             دریافت پیشنهاد
-          </button>
+          </UButton>
         </div>
       </form>
     </section>
@@ -71,9 +70,9 @@
             با سرمایه موجود، می‌توانید مالک کامل <b class="text-indigo-600">۶۰ متر</b> در پروژه
             <b>مجتمع مسکونی کیش</b> شوید و اقساط را ظرف ۴ سال بپردازید.
           </p>
-          <button @click="openModal('owner')" class="mt-4 h-10 rounded-lg bg-green-500 text-white font-bold hover:bg-green-600">
+          <UButton @click="openModal('owner')" color="green" class="mt-4 h-10 rounded-lg font-bold">
             مشاهده جزئیات
-          </button>
+          </UButton>
         </article>
 
         <!-- پیشنهاد سبد -->
@@ -89,9 +88,9 @@
             <li>۳۰٪ در پروژه مسکونی (رشد پایدار)</li>
             <li>۲۰٪ در اوراق نئومسکن (نقدشوندگی سریع)</li>
           </ul>
-          <button @click="openModal('portfolio')" class="mt-4 h-10 rounded-lg bg-sky-500 text-white font-bold hover:bg-sky-600">
+          <UButton @click="openModal('portfolio')" color="sky" class="mt-4 h-10 rounded-lg font-bold">
             مشاهده جزئیات
-          </button>
+          </UButton>
         </article>
       </div>
     </section>
@@ -101,7 +100,7 @@
       <div class="bg-white rounded-xl shadow p-6 max-w-md w-full">
         <h4 class="font-bold mb-2">جزئیات مالک کامل</h4>
         <p class="text-sm text-slate-600 mb-4">با سرمایه موجود، می‌توانید مالک کامل ۶۰ متر در پروژه مجتمع مسکونی کیش شوید.</p>
-        <button @click="closeModal" class="h-10 px-5 rounded-lg bg-sky-600 text-white font-bold">بستن</button>
+        <UButton @click="closeModal" color="sky" class="h-10 px-5 rounded-lg font-bold">بستن</UButton>
       </div>
     </div>
 
@@ -109,7 +108,7 @@
       <div class="bg-white rounded-xl shadow p-6 max-w-md w-full">
         <h4 class="font-bold mb-2">جزئیات سبد متنوع</h4>
         <p class="text-sm text-slate-600 mb-4">ترکیب پیشنهادی: ۵۰٪ هتل لوکس، ۳۰٪ مسکونی، ۲۰٪ اوراق نئومسکن.</p>
-        <button @click="closeModal" class="h-10 px-5 rounded-lg bg-sky-600 text-white font-bold">بستن</button>
+        <UButton @click="closeModal" color="sky" class="h-10 px-5 rounded-lg font-bold">بستن</UButton>
       </div>
     </div>
   </main>

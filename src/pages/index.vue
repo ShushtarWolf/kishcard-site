@@ -9,17 +9,17 @@
         <div class="h-16 w-16 bg-sky-100 text-sky-600 rounded-full grid place-items-center text-2xl">🏠</div>
         <h2 class="mt-4 font-bold text-lg text-slate-700">کیشوند</h2>
         <p class="text-sm text-slate-500 mt-2">دسترسی به پروژه‌های سرمایه‌گذاری، خدمات مالی و مزایای محلی.</p>
-        <button @click="handleSelect('resident')" class="mt-6 bg-sky-600 hover:bg-sky-700 text-white rounded-lg px-6 py-2 font-bold">
+        <UButton @click="handleSelect('resident')" color="sky" class="mt-6">
           ادامه
-        </button>
+        </UButton>
       </div>
       <div class="bg-white rounded-2xl shadow p-8 flex flex-col items-center text-center hover:shadow-lg transition">
         <div class="h-16 w-16 bg-green-100 text-green-600 rounded-full grid place-items-center text-2xl">🌴</div>
         <h2 class="mt-4 font-bold text-lg text-slate-700">گردشگر/بازدیدکننده</h2>
         <p class="text-sm text-slate-500 mt-2">رزرو جاذبه‌ها، کوپن‌ها و خدمات سفر در کیش.</p>
-        <button @click="handleSelect('tourist')" class="mt-6 bg-green-600 hover:bg-green-700 text-white rounded-lg px-6 py-2 font-bold">
+        <UButton @click="handleSelect('tourist')" color="green" class="mt-6">
           ادامه
-        </button>
+        </UButton>
       </div>
     </section>
   </main>
