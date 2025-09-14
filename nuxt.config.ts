@@ -17,13 +17,35 @@ export default defineNuxtConfig({
   // PWA Configuration
   pwa: {
     registerType: 'autoUpdate',
-    selfDestroying: true,
     devOptions: {
       enabled: false
     },
     workbox: {
       navigateFallback: '/',
-      globPatterns: ['**/*.{js,css,html,png,svg,ico}']
+      globPatterns: ['**/*.{js,css,html,png,svg,ico}'],
+      runtimeCaching: [
+        {
+          urlPattern: ({ request }) => request.mode === 'navigate',
+          handler: 'NetworkFirst',
+          options: {
+            cacheName: 'pages',
+            expiration: { maxEntries: 50, maxAgeSeconds: 604800 }
+          }
+        },
+        {
+          urlPattern: /\.(?:js|css)$/,
+          handler: 'StaleWhileRevalidate',
+          options: { cacheName: 'assets' }
+        },
+        {
+          urlPattern: /\.(?:png|svg|ico|jpg|jpeg|gif|webp)$/,
+          handler: 'CacheFirst',
+          options: {
+            cacheName: 'images',
+            expiration: { maxEntries: 100, maxAgeSeconds: 2592000 }
+          }
+        }
+      ]
     },
     client: {
       installPrompt: true,
