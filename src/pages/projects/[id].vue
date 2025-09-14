@@ -1,421 +1,335 @@
 <template>
-  <div v-if="project" class="space-y-8">
-    <!-- Project Header -->
-    <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-sm">
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <!-- Project Icon -->
-        <div class="lg:col-span-1">
-          <div class="aspect-square bg-gray-200 dark:bg-gray-700 rounded-xl overflow-hidden">
-            <div class="w-full h-full flex items-center justify-center">
-              <SvgIcon name="building-office" :size="96" class="text-gray-400" />
-            </div>
-          </div>
-        </div>
-
-        <!-- Project Info -->
-        <div class="lg:col-span-2 space-y-6">
-          <div>
-            <div class="flex items-center space-x-3 rtl:space-x-reverse mb-4">
-              <UBadge
-                :color="getStatusColor(project.status)"
-                variant="solid"
-                size="lg"
-              >
-                {{ $t(`projects.${project.status}`) }}
-              </UBadge>
-              <UBadge
-                v-if="project.neosanjScore"
-                color="yellow"
-                variant="solid"
-                size="lg"
-              >
-                <SvgIcon name="star" :size="16" class="mr-1" />
-                {{ project.neosanjScore }}/10
-              </UBadge>
-            </div>
-
-            <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-4">
-              {{ currentLocale === 'fa' ? project.title : project.titleEn }}
-            </h1>
-            
-            <p class="text-lg text-gray-600 dark:text-gray-400 mb-6">
-              {{ currentLocale === 'fa' ? project.description : project.descriptionEn }}
-            </p>
-
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-              <div class="text-center p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                <p class="text-sm text-gray-600 dark:text-gray-400">{{ $t('projects.expectedROI') }}</p>
-                <p class="text-2xl font-bold text-green-600 dark:text-green-400">
-                  {{ project.expectedROI }}%
-                </p>
-              </div>
-              
-              <div class="text-center p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                <p class="text-sm text-gray-600 dark:text-gray-400">{{ $t('projects.duration') }}</p>
-                <p class="text-2xl font-bold text-gray-900 dark:text-white">
-                  {{ project.duration }}m
-                </p>
-              </div>
-              
-              <div class="text-center p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                <p class="text-sm text-gray-600 dark:text-gray-400">{{ $t('projects.riskLevel') }}</p>
-                <p class="text-2xl font-bold"
-                   :class="getRiskColor(project.riskLevel)">
-                  {{ project.riskLevel }}
-                </p>
-              </div>
-              
-              <div class="text-center p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                <p class="text-sm text-gray-600 dark:text-gray-400">{{ $t('projects.contractType') }}</p>
-                <p class="text-lg font-bold text-gray-900 dark:text-white">
-                  {{ project.contractType }}
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+  <div :dir="currentLocale === 'fa' ? 'rtl' : 'ltr'" class="space-y-8">
+    <!-- Loading State -->
+    <div v-if="pending" class="space-y-6">
+      <LoadingSkeleton type="card" class="w-full" />
+      <LoadingSkeleton type="text" :lines="4" />
     </div>
 
-    <!-- Funding Progress -->
-    <UCard class="glass-card">
-      <template #header>
-        <h2 class="text-xl font-semibold">{{ $t('projects.fundingProgress') }}</h2>
-      </template>
-
-      <div class="space-y-6">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div class="text-center">
-            <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">{{ $t('projects.fundingTarget') }}</p>
-            <p class="text-2xl font-bold text-gray-900 dark:text-white">
-              {{ formatAmount(project.fundingTarget) }}
-            </p>
-          </div>
-          
-          <div class="text-center">
-            <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">{{ $t('projects.fundingRaised') }}</p>
-            <p class="text-2xl font-bold text-blue-600 dark:text-blue-400">
-              {{ formatAmount(project.fundingRaised) }}
-            </p>
-          </div>
-          
-          <div class="text-center">
-            <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">{{ $t('projects.availableUnits') }}</p>
-            <p class="text-2xl font-bold text-gray-900 dark:text-white">
-              {{ project.availableUnits.toLocaleString() }}
-            </p>
-          </div>
-        </div>
-
-        <div class="space-y-2">
-          <div class="flex items-center justify-between text-sm">
-            <span class="text-gray-600 dark:text-gray-400">Progress</span>
-            <span class="font-semibold text-gray-900 dark:text-white">
-              {{ Math.round((project.fundingRaised / project.fundingTarget) * 100) }}%
-            </span>
-          </div>
-          <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3">
-            <div class="bg-blue-600 h-3 rounded-full transition-all duration-500"
-                 :style="{ width: `${(project.fundingRaised / project.fundingTarget) * 100}%` }"></div>
-          </div>
-        </div>
-
-        <!-- Investment Form -->
-        <div v-if="project.status === 'funding' && isResident" class="border-t pt-6">
-          <h3 class="text-lg font-semibold mb-4">{{ $t('projects.investNow') }}</h3>
-          
-          <UForm @submit="handleInvestment" class="space-y-4">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <UFormGroup :label="$t('projects.investmentAmount')" required>
-                <UInput
-                  v-model.number="investmentAmount"
-                  type="number"
-                  :min="project.sukukPrice"
-                  :step="project.sukukPrice"
-                  :placeholder="formatAmount(project.sukukPrice)"
-                />
-              </UFormGroup>
-              
-              <UFormGroup :label="$t('projects.unitsOwned')">
-                <UInput
-                  :model-value="investmentUnits"
-                  readonly
-                  :placeholder="'0'"
-                />
-              </UFormGroup>
-            </div>
-
-            <div class="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">
-              <div class="flex items-center justify-between text-sm">
-                <span class="text-gray-600 dark:text-gray-400">{{ $t('projects.expectedReturn') }}</span>
-                <span class="font-semibold text-blue-600 dark:text-blue-400">
-                  {{ formatAmount(expectedReturn) }}
-                </span>
+    <!-- Content -->
+    <template v-else>
+      <div v-if="project" class="space-y-8">
+        <!-- Header -->
+        <UCard class="glass-card">
+          <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <div class="space-y-2">
+              <div class="flex items-center gap-2">
+                <UBadge :color="statusBadgeColor" variant="solid" size="lg">
+                  {{ statusBadgeLabel }}
+                </UBadge>
+                <UBadge v-if="project.neosanjScore" color="yellow" variant="soft" size="lg">
+                  <SvgIcon name="star" :size="16" class="mr-1 rtl:ml-1 rtl:mr-0" />
+                  {{ project.neosanjScore }}/10
+                </UBadge>
               </div>
+              <h1 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">
+                {{ currentLocale === 'fa' ? project.title : project.titleEn }}
+              </h1>
+              <p class="text-gray-600 dark:text-gray-400">
+                {{ currentLocale === 'fa' ? project.description : project.descriptionEn }}
+              </p>
             </div>
-
-            <UButton
-              type="submit"
-              color="blue"
-              size="lg"
-              class="glass-button-primary"
-              :loading="isInvesting"
-              :disabled="!investmentAmount || investmentAmount < project.sukukPrice"
-              block
-            >
-              {{ $t('projects.investNow') }}
-            </UButton>
-          </UForm>
-        </div>
-      </div>
-    </UCard>
-
-    <!-- Project Details Tabs -->
-    <UTabs :items="tabs" class="w-full">
-      <template #overview="{ item }">
-        <div class="space-y-6">
-          <!-- Project Information -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div>
-              <h3 class="text-lg font-semibold mb-4">{{ $t('projects.projectDetails') }}</h3>
-              <div class="space-y-3">
-                <div class="flex justify-between">
-                  <span class="text-gray-600 dark:text-gray-400">{{ $t('projects.developer') }}</span>
-                  <span class="font-medium">{{ currentLocale === 'fa' ? project.developer : project.developerEn }}</span>
-                </div>
-                <div class="flex justify-between">
-                  <span class="text-gray-600 dark:text-gray-400">{{ $t('projects.location') }}</span>
-                  <span class="font-medium">{{ currentLocale === 'fa' ? project.location : project.locationEn }}</span>
-                </div>
-                <div class="flex justify-between">
-                  <span class="text-gray-600 dark:text-gray-400">{{ $t('projects.startDate') }}</span>
-                  <span class="font-medium">{{ formatDate(project.startDate) }}</span>
-                </div>
-                <div class="flex justify-between">
-                  <span class="text-gray-600 dark:text-gray-400">{{ $t('projects.endDate') }}</span>
-                  <span class="font-medium">{{ formatDate(project.endDate) }}</span>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <h3 class="text-lg font-semibold mb-4">{{ $t('projects.financialDetails') }}</h3>
-              <div class="space-y-3">
-                <div class="flex justify-between">
-                  <span class="text-gray-600 dark:text-gray-400">{{ $t('projects.sukukPrice') }}</span>
-                  <span class="font-medium">{{ formatAmount(project.sukukPrice) }}</span>
-                </div>
-                <div class="flex justify-between">
-                  <span class="text-gray-600 dark:text-gray-400">{{ $t('projects.totalUnits') }}</span>
-                  <span class="font-medium">{{ project.totalUnits.toLocaleString() }}</span>
-                </div>
-                <div class="flex justify-between">
-                  <span class="text-gray-600 dark:text-gray-400">{{ $t('projects.contractType') }}</span>
-                  <span class="font-medium">{{ project.contractType }}</span>
-                </div>
-                <div class="flex justify-between">
-                  <span class="text-gray-600 dark:text-gray-400">{{ $t('projects.riskLevel') }}</span>
-                  <span class="font-medium" :class="getRiskColor(project.riskLevel)">
-                    {{ project.riskLevel }}
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </template>
-
-      <template #documents="{ item }">
-        <div class="space-y-4">
-          <h3 class="text-lg font-semibold">{{ $t('projects.projectDocuments') }}</h3>
-          <div v-if="project.documents.length === 0" class="text-center py-8 text-gray-500">
-            {{ $t('common.noData') }}
-          </div>
-          <div v-else class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div
-              v-for="(doc, index) in project.documents"
-              :key="index"
-              class="flex items-center justify-between p-4 border border-gray-200 dark:border-gray-700 rounded-lg"
-            >
-              <div class="flex items-center space-x-3 rtl:space-x-reverse">
-                <SvgIcon name="document-text" :size="32" class="text-gray-400" />
-                <div>
-                  <p class="font-medium text-gray-900 dark:text-white">
-                    Document {{ index + 1 }}
-                  </p>
-                  <p class="text-sm text-gray-500 dark:text-gray-400">
-                    PDF Document
-                  </p>
-                </div>
-              </div>
-              <UButton
-                variant="outline"
-                size="sm"
-                @click="downloadDocument(doc)"
-              >
-                {{ $t('projects.downloadDocuments') }}
+            <div class="flex flex-wrap gap-2">
+              <UButton color="primary" class="glass-button-primary" @click="showApply = true">
+                <template #leading>
+                  <SvgIcon name="cursor-arrow-rays" :size="16" />
+                </template>
+                {{ $t('projects.participate') }}
+              </UButton>
+              <UButton variant="outline">
+                <template #leading>
+                  <SvgIcon name="bookmark" :size="16" />
+                </template>
+                {{ $t('common.save') }}
               </UButton>
             </div>
           </div>
+        </UCard>
+
+        <!-- Hero / Cover Image -->
+        <div class="relative w-full overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-800 glass-card">
+          <img
+            v-if="project.images && project.images.length"
+            :src="project.images[0]"
+            :alt="currentLocale === 'fa' ? project.title : project.titleEn"
+            class="w-full h-56 md:h-80 object-cover"
+          />
+          <div v-else class="w-full h-56 md:h-80 bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
+            <SvgIcon name="photo" :size="48" class="text-gray-400" />
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
         </div>
-      </template>
 
-      <template #evaluations="{ item }">
-        <div class="space-y-6">
-          <div class="flex items-center justify-between">
-            <h3 class="text-lg font-semibold">{{ $t('projects.expertEvaluation') }}</h3>
-            <UBadge v-if="project.neosanjScore" color="yellow" variant="soft">
-              {{ $t('projects.neosanjScore') }}: {{ project.neosanjScore }}/10
-            </UBadge>
+        <!-- Main Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Left: Tabs Content -->
+          <div class="lg:col-span-2 space-y-6">
+            <UTabs :items="tabs" class="w-full">
+              <!-- Overview Tab -->
+              <template #overview>
+                <div class="space-y-6">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <UCard class="glass-card">
+                      <div class="space-y-1">
+                        <p class="text-sm text-gray-500">{{ $t('projects.expectedROI') }}</p>
+                        <p class="text-2xl font-bold text-green-600 dark:text-green-400">{{ project.expectedROI }}%</p>
+                      </div>
+                    </UCard>
+                    <UCard class="glass-card">
+                      <div class="space-y-1">
+                        <p class="text-sm text-gray-500">{{ $t('projects.duration') }}</p>
+                        <p class="text-2xl font-bold">{{ project.duration }}m</p>
+                      </div>
+                    </UCard>
+                    <UCard class="glass-card">
+                      <div class="space-y-1">
+                        <p class="text-sm text-gray-500">{{ $t('projects.riskLevel') }}</p>
+                        <p class="text-2xl font-bold" :class="getRiskColor(project.riskLevel)">{{ project.riskLevel }}</p>
+                      </div>
+                    </UCard>
+                    <UCard class="glass-card">
+                      <div class="space-y-1">
+                        <p class="text-sm text-gray-500">{{ $t('projects.contractType') }}</p>
+                        <p class="text-lg font-bold">{{ project.contractType }}</p>
+                      </div>
+                    </UCard>
+                  </div>
+
+                  <UCard class="glass-card">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div class="space-y-3">
+                        <h3 class="text-lg font-semibold">{{ $t('projects.projectDetails') }}</h3>
+                        <div class="flex items-center justify-between">
+                          <span class="text-gray-600 dark:text-gray-400">{{ $t('projects.developer') }}</span>
+                          <span class="font-medium">{{ currentLocale === 'fa' ? project.developer : project.developerEn }}</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                          <span class="text-gray-600 dark:text-gray-400">{{ $t('projects.location') }}</span>
+                          <span class="font-medium">{{ currentLocale === 'fa' ? project.location : project.locationEn }}</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                          <span class="text-gray-600 dark:text-gray-400">{{ $t('projects.startDate') }}</span>
+                          <span class="font-medium">{{ formatDate(project.startDate) }}</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                          <span class="text-gray-600 dark:text-gray-400">{{ $t('projects.endDate') }}</span>
+                          <span class="font-medium">{{ formatDate(project.endDate) }}</span>
+                        </div>
+                      </div>
+                      <div class="space-y-3">
+                        <h3 class="text-lg font-semibold">{{ $t('projects.financialDetails') }}</h3>
+                        <div class="flex items-center justify-between">
+                          <span class="text-gray-600 dark:text-gray-400">{{ $t('projects.sukukPrice') }}</span>
+                          <span class="font-medium">{{ formatAmount(project.sukukPrice) }}</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                          <span class="text-gray-600 dark:text-gray-400">{{ $t('projects.totalUnits') }}</span>
+                          <span class="font-medium">{{ project.totalUnits.toLocaleString() }}</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                          <span class="text-gray-600 dark:text-gray-400">{{ $t('projects.availableUnits') }}</span>
+                          <span class="font-medium">{{ project.availableUnits.toLocaleString() }}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </UCard>
+                </div>
+              </template>
+
+              <!-- Details Tab -->
+              <template #details>
+                <UCard class="glass-card">
+                  <div class="prose dark:prose-invert max-w-none">
+                    <h3>{{ $t('projects.projectDetails') }}</h3>
+                    <p>{{ currentLocale === 'fa' ? project.description : project.descriptionEn }}</p>
+                    <h4>{{ $t('projects.financialDetails') }}</h4>
+                    <p>
+                      {{ $t('projects.fundingTarget') }}: <strong>{{ formatAmount(project.fundingTarget) }}</strong>
+                    </p>
+                    <p>
+                      {{ $t('projects.fundingRaised') }}: <strong>{{ formatAmount(project.fundingRaised) }}</strong>
+                    </p>
+                  </div>
+                </UCard>
+              </template>
+
+              <!-- Documents Tab -->
+              <template #documents>
+                <div class="space-y-4">
+                  <h3 class="text-lg font-semibold">{{ $t('projects.projectDocuments') }}</h3>
+                  <div v-if="!project.documents || project.documents.length === 0" class="py-6">
+                    <EmptyState :title="$t('common.noData')" :description="$t('projects.viewDocuments')" type="noData" />
+                  </div>
+                  <div v-else class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <UCard v-for="(doc, index) in project.documents" :key="index" class="glass-card">
+                      <div class="flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                          <SvgIcon name="document-text" :size="28" class="text-gray-500" />
+                          <div>
+                            <p class="font-medium text-gray-900 dark:text-white truncate">
+                              {{ getFileName(doc) }}
+                            </p>
+                            <p class="text-sm text-gray-500">PDF</p>
+                          </div>
+                        </div>
+                        <UButton variant="outline" size="sm" @click="downloadDocument(doc)">
+                          {{ $t('projects.downloadDocuments') }}
+                        </UButton>
+                      </div>
+                    </UCard>
+                  </div>
+                </div>
+              </template>
+
+              <!-- Timeline Tab -->
+              <template #timeline>
+                <UCard class="glass-card">
+                  <div v-if="timeline.length" class="relative">
+                    <ol class="space-y-6 border-s rtl:border-e border-gray-200 dark:border-gray-700 ps-4 rtl:pe-4">
+                      <li v-for="(item, i) in timeline" :key="i" class="relative">
+                        <div class="absolute -start-2 rtl:-end-2 top-1.5 w-3 h-3 rounded-full bg-blue-600"></div>
+                        <div class="ps-4 rtl:pe-4">
+                          <h4 class="font-semibold text-gray-900 dark:text-white">{{ item.title }}</h4>
+                          <p class="text-sm text-gray-500">{{ item.date }}</p>
+                          <p class="text-gray-700 dark:text-gray-300 mt-1">{{ item.description }}</p>
+                        </div>
+                      </li>
+                    </ol>
+                  </div>
+                  <div v-else>
+                    <EmptyState :title="$t('common.noData')" :description="$t('common.pleaseTryAgainLater')" type="noData" />
+                  </div>
+                </UCard>
+              </template>
+            </UTabs>
           </div>
 
-          <div v-if="project.expertEvaluations.length === 0" class="text-center py-8 text-gray-500">
-            {{ $t('common.noData') }}
+          <!-- Right: Sidebar -->
+          <div class="space-y-4">
+            <UCard class="glass-card">
+              <template #header>
+                <h3 class="font-semibold">{{ $t('projects.fundingProgress') }}</h3>
+              </template>
+              <div class="space-y-4">
+                <div class="grid grid-cols-3 gap-3 text-center">
+                  <div>
+                    <p class="text-xs text-gray-500">{{ $t('projects.fundingTarget') }}</p>
+                    <p class="font-bold">{{ formatAmount(project.fundingTarget) }}</p>
+                  </div>
+                  <div>
+                    <p class="text-xs text-gray-500">{{ $t('projects.fundingRaised') }}</p>
+                    <p class="font-bold text-blue-600 dark:text-blue-400">{{ formatAmount(project.fundingRaised) }}</p>
+                  </div>
+                  <div>
+                    <p class="text-xs text-gray-500">{{ $t('projects.availableUnits') }}</p>
+                    <p class="font-bold">{{ project.availableUnits.toLocaleString() }}</p>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex items-center justify-between text-sm mb-1">
+                    <span class="text-gray-600 dark:text-gray-400">%{{ progress }}</span>
+                  </div>
+                  <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                    <div class="bg-blue-600 h-2 rounded-full transition-all" :style="{ width: `${progress}%` }"></div>
+                  </div>
+                </div>
+                <UButton color="primary" block class="glass-button-primary" @click="showApply = true">
+                  {{ $t('projects.participate') }}
+                </UButton>
+              </div>
+            </UCard>
           </div>
-          <div v-else class="space-y-4">
-            <div
-              v-for="evaluation in project.expertEvaluations"
-              :key="evaluation.id"
-              class="border border-gray-200 dark:border-gray-700 rounded-lg p-6"
-            >
-              <div class="flex items-center justify-between mb-4">
-                <div>
-                  <h4 class="font-semibold text-gray-900 dark:text-white">
-                    {{ evaluation.expertName }}
-                  </h4>
-                  <p class="text-sm text-gray-500 dark:text-gray-400">
-                    {{ formatDate(evaluation.date) }}
-                  </p>
-                </div>
-                <div class="text-right">
-                  <p class="text-2xl font-bold text-yellow-600 dark:text-yellow-400">
-                    {{ evaluation.overallScore }}/10
-                  </p>
-                </div>
-              </div>
+        </div>
 
-              <div class="grid grid-cols-3 gap-4 mb-4">
-                <div class="text-center">
-                  <p class="text-sm text-gray-600 dark:text-gray-400">Technical</p>
-                  <p class="text-lg font-semibold text-gray-900 dark:text-white">
-                    {{ evaluation.technicalScore }}/10
-                  </p>
-                </div>
-                <div class="text-center">
-                  <p class="text-sm text-gray-600 dark:text-gray-400">Financial</p>
-                  <p class="text-lg font-semibold text-gray-900 dark:text-white">
-                    {{ evaluation.financialScore }}/10
-                  </p>
-                </div>
-                <div class="text-center">
-                  <p class="text-sm text-gray-600 dark:text-gray-400">Legal</p>
-                  <p class="text-lg font-semibold text-gray-900 dark:text-white">
-                    {{ evaluation.legalScore }}/10
-                  </p>
-                </div>
+        <!-- Apply Modal -->
+        <UModal v-model="showApply">
+          <UCard>
+            <template #header>
+              <div class="flex items-center justify-between w-full">
+                <h3 class="font-semibold">{{ $t('projects.participate') }}</h3>
+                <UButton variant="ghost" icon="i-heroicons-x-mark" @click="showApply = false" />
               </div>
-
-              <div class="space-y-3">
-                <div>
-                  <h5 class="font-medium text-gray-900 dark:text-white mb-2">Comments</h5>
-                  <p class="text-gray-600 dark:text-gray-400">{{ evaluation.comments }}</p>
+            </template>
+            <div class="space-y-4">
+              <UForm @submit.prevent="confirmApply">
+                <UFormGroup :label="$t('projects.investmentAmount')">
+                  <UInput v-model.number="investmentAmount" type="number" :min="project.sukukPrice" :step="project.sukukPrice" :placeholder="formatAmount(project.sukukPrice)" />
+                </UFormGroup>
+                <div class="bg-blue-50 dark:bg-blue-900/20 p-3 rounded-md text-sm flex items-center justify-between">
+                  <span class="text-gray-600 dark:text-gray-400">{{ $t('projects.expectedROI') }}</span>
+                  <span class="font-semibold text-blue-600 dark:text-blue-400">{{ formatAmount(expectedReturn) }}</span>
                 </div>
-                <div>
-                  <h5 class="font-medium text-gray-900 dark:text-white mb-2">Recommendations</h5>
-                  <p class="text-gray-600 dark:text-gray-400">{{ evaluation.recommendations }}</p>
+                <div class="mt-4 flex gap-2">
+                  <UButton type="submit" color="primary" :disabled="!investmentAmount || investmentAmount < project.sukukPrice">{{ $t('projects.investNow') }}</UButton>
+                  <UButton variant="outline" @click="showApply = false">{{ $t('common.cancel') }}</UButton>
                 </div>
-              </div>
+              </UForm>
             </div>
-          </div>
-        </div>
-      </template>
-    </UTabs>
-  </div>
-
-  <div v-else-if="isLoading" class="space-y-8">
-    <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-sm animate-pulse">
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div class="lg:col-span-1">
-          <div class="aspect-square bg-gray-200 dark:bg-gray-700 rounded-xl"></div>
-        </div>
-        <div class="lg:col-span-2 space-y-4">
-          <div class="h-8 bg-gray-200 dark:bg-gray-700 rounded w-3/4"></div>
-          <div class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-full"></div>
-          <div class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-2/3"></div>
-        </div>
+          </UCard>
+        </UModal>
       </div>
-    </div>
-  </div>
 
-  <div v-else class="text-center py-12">
-    <SvgIcon name="exclamation-triangle" :size="64" class="text-gray-400 mx-auto mb-4" />
-    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">
-      Project not found
-    </h3>
-    <p class="text-gray-600 dark:text-gray-400 mb-6">
-      The project you're looking for doesn't exist or has been removed.
-    </p>
-    <UButton class="glass-button-primary" @click="navigateTo('/projects')">
-      {{ $t('common.back') }} to Projects
-    </UButton>
+      <!-- Not found -->
+      <div v-else>
+        <EmptyState :title="$t('errors.notFound')" :description="$t('common.noData')" :showPrimaryAction="true" :primaryActionText="$t('navigation.projects')" @primaryAction="navigateTo('/projects')" />
+      </div>
+    </template>
   </div>
 </template>
 
 <script setup lang="ts">
-// Set page metadata
-definePageMeta({
-  middleware: 'auth'
-})
+definePageMeta({ middleware: 'auth' })
 
-// Route params
 const route = useRoute()
-const projectId = route.params.id as string
+const { t, locale } = useI18n()
+const currentLocale = computed(() => locale.value)
+const projectId = computed(() => route.params.id as string)
 
-// Stores
-const { projects, projectById, investInProject, isLoading: isProjectsLoading } = useProjectsStore()
-const { user, isResident } = useAuthStore()
-const { makeInvestment } = useWalletStore()
+// Fetch projects via useFetch from public API
+const { data, pending } = await useFetch('/api/projects.json')
 
-// Reactive state
-const investmentAmount = ref(0)
-const isInvesting = ref(false)
-
-// Computed properties
-const currentLocale = computed(() => useNuxtApp().$i18n.locale.value)
-
-const project = computed(() => projectById(projectId))
-
-const isLoading = computed(() => isProjectsLoading.value)
-
-const investmentUnits = computed(() => {
-  if (!project.value || !investmentAmount.value) return 0
-  return Math.floor(investmentAmount.value / project.value.sukukPrice)
+const project = computed(() => {
+  const list = (data.value as any[]) || []
+  return list.find(p => p.id === projectId.value)
 })
+
+const progress = computed(() => {
+  if (!project.value) return 0
+  return Math.round((project.value.fundingRaised / project.value.fundingTarget) * 100)
+})
+
+// Badges
+const statusBadgeColor = computed(() => {
+  if (!project.value) return 'gray'
+  return project.value.status === 'completed' ? 'green' : 'blue'
+})
+
+const statusBadgeLabel = computed(() => {
+  if (!project.value) return ''
+  return project.value.status === 'completed' ? t('projects.statusBadge.completed') : t('projects.statusBadge.ongoing')
+})
+
+// Modal state
+const showApply = ref(false)
+const investmentAmount = ref<number>(0)
 
 const expectedReturn = computed(() => {
   if (!project.value || !investmentAmount.value) return 0
   return investmentAmount.value * (project.value.expectedROI / 100)
 })
 
-const tabs = [
-  {
-    key: 'overview',
-    label: 'Overview',
-    icon: 'information-circle'
-  },
-  {
-    key: 'documents',
-    label: 'Documents',
-    icon: 'document-text'
-  },
-  {
-    key: 'evaluations',
-    label: 'Expert Evaluations',
-    icon: 'star'
-  }
-]
+const confirmApply = () => {
+  const toast = useToast()
+  toast.add({
+    title: t('auth.investmentSuccessful'),
+    description: `${t('projects.investmentAmount')}: ${formatAmount(investmentAmount.value)}`,
+    color: 'green'
+  })
+  showApply.value = false
+  investmentAmount.value = 0
+}
 
-// Methods
+// Utils
 const formatAmount = (amount: number): string => {
   return new Intl.NumberFormat(currentLocale.value === 'fa' ? 'fa-IR' : 'en-US', {
     style: 'currency',
@@ -432,80 +346,49 @@ const formatDate = (dateString: string): string => {
   }).format(new Date(dateString))
 }
 
-const getStatusColor = (status: string): string => {
-  const colors = {
-    draft: 'gray',
-    pending: 'yellow',
-    approved: 'green',
-    funding: 'blue',
-    completed: 'green',
-    rejected: 'red'
-  }
-  return colors[status] || 'gray'
-}
-
 const getRiskColor = (risk: string): string => {
-  const colors = {
+  const classes: Record<string, string> = {
     low: 'text-green-600 dark:text-green-400',
     medium: 'text-yellow-600 dark:text-yellow-400',
     high: 'text-red-600 dark:text-red-400'
   }
-  return colors[risk] || 'text-gray-600 dark:text-gray-400'
+  return classes[risk] || 'text-gray-600 dark:text-gray-400'
 }
 
-const handleInvestment = async () => {
-  if (!project.value || !user.value || !investmentAmount.value) return
-
-  isInvesting.value = true
-
-  try {
-    const projectsStore = useProjectsStore()
-    const result = await projectsStore.investInProject(project.value.id, investmentUnits.value, user.value.id)
-
-    if (result.success) {
-      const toast = useToast()
-      toast.add({
-        title: $t('auth.investmentSuccessful'),
-        description: `${$t('auth.investmentSuccessful')} - ${formatAmount(investmentAmount.value)}`,
-        color: 'green'
-      })
-
-      // Reset form
-      investmentAmount.value = 0
-    } else {
-      throw new Error(result.error)
-    }
-  } catch (error) {
-    const toast = useToast()
-    toast.add({
-      title: $t('auth.investmentFailed'),
-      description: error instanceof Error ? error.message : $t('auth.investmentFailed'),
-      color: 'red'
-    })
-  } finally {
-    isInvesting.value = false
-  }
+const getFileName = (path: string): string => {
+  try { return path.split('/').pop() || path } catch { return path }
 }
 
 const downloadDocument = (docUrl: string) => {
-  // Simulate document download
+  const link = document.createElement('a')
+  link.href = docUrl
+  link.download = getFileName(docUrl)
+  document.body.appendChild(link)
+  link.click()
+  document.body.removeChild(link)
   const toast = useToast()
-  toast.add({
-    title: $t('auth.downloadStarted'),
-    description: $t('auth.downloadStarted'),
-    color: 'blue'
-  })
+  toast.add({ title: t('auth.downloadStarted'), color: 'blue' })
 }
 
-// Lifecycle
-onMounted(async () => {
-  // Fetch projects data first
-  const projectsStore = useProjectsStore()
-  await projectsStore.fetchProjects()
-  
-  if (!project.value) {
-    // Project not found, redirect to projects list
-    navigateTo('/projects')
-  }
+// Derived Timeline
+const timeline = computed(() => {
+  if (!project.value) return [] as Array<{ title: string; date: string; description: string }>
+  const items = [] as Array<{ title: string; date: string; description: string }>
+  items.push({
+    title: t('projects.projectStatus'),
+    date: formatDate(project.value.startDate),
+    description: currentLocale.value === 'fa' ? project.value.description : project.value.descriptionEn
+  })
+  items.push({
+    title: t('projects.fundingProgress'),
+    date: formatDate(project.value.updatedAt || project.value.startDate),
+    description: `${progress.value}%`
+  })
+  items.push({
+    title: t('projects.endDate'),
+    date: formatDate(project.value.endDate),
+    description: t('projects.projectDetails')
+  })
+  return items
 })
 </script>

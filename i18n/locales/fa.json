@@ -180,7 +180,25 @@
     "neosanjScore": "امتیاز نئوسنج",
     "filterByCategory": "فیلتر بر اساس دسته",
     "sortBy": "مرتب‌سازی بر اساس",
-    "viewDetails": "مشاهده جزئیات"
+    "viewDetails": "مشاهده جزئیات",
+    "developer": "سازنده",
+    "location": "مکان",
+    "startDate": "تاریخ شروع",
+    "endDate": "تاریخ پایان",
+    "availableUnits": "واحدهای موجود",
+    "totalUnits": "کل واحدها",
+    "sukukPrice": "قیمت هر واحد",
+    "financialDetails": "جزئیات مالی",
+    "tabs": {
+      "overview": "نمای کلی",
+      "details": "جزئیات",
+      "documents": "اسناد",
+      "timeline": "زمان‌بندی"
+    },
+    "statusBadge": {
+      "ongoing": "در حال اجرا",
+      "completed": "تکمیل شده"
+    }
   },
   "investments": {
     "title": "سرمایه‌گذاری‌های من",

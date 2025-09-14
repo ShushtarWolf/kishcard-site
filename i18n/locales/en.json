@@ -126,7 +126,25 @@
     "downloadDocuments": "Download Documents",
     "noProjectsFound": "No projects found",
     "noProjectsDescription": "No investment projects match your current filters. Try adjusting your search criteria.",
-    "browseAllProjects": "Browse All Projects"
+    "browseAllProjects": "Browse All Projects",
+    "developer": "Developer",
+    "location": "Location",
+    "startDate": "Start Date",
+    "endDate": "End Date",
+    "availableUnits": "Available Units",
+    "totalUnits": "Total Units",
+    "sukukPrice": "Unit Price",
+    "financialDetails": "Financial Details",
+    "tabs": {
+      "overview": "Overview",
+      "details": "Details",
+      "documents": "Documents",
+      "timeline": "Timeline"
+    },
+    "statusBadge": {
+      "ongoing": "Ongoing",
+      "completed": "Completed"
+    }
   },
   "investments": {
     "title": "My Investments",
