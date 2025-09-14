@@ -1,3 +1,4 @@
+/// <reference types="@vite-pwa/nuxt" />
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   srcDir: 'src',
@@ -111,7 +112,8 @@ export default defineNuxtConfig({
   // Build Configuration
   nitro: {
     prerender: {
-      routes: []
+      routes: [],
+      failOnError: false
     }
   },
 
