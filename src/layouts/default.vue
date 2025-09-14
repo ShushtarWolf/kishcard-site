@@ -14,14 +14,15 @@
       </nav>
 
       <div class="flex items-center space-x-4 rtl:space-x-reverse">
-        <select
+        <USelect
           v-model="role"
-          @change="switchRole"
-          class="glass px-3 py-1 rounded-md border border-white/20 text-sm focus:outline-none"
-        >
-          <option value="resident">کیشوند</option>
-          <option value="tourist">گردشگر</option>
-        </select>
+          :options="[
+            { label: 'کیشوند', value: 'resident' },
+            { label: 'گردشگر', value: 'tourist' }
+          ]"
+          class="min-w-[140px]"
+          @update:model-value="switchRole"
+        />
 
         
       </div>
