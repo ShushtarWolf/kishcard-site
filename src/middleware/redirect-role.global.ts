@@ -1,11 +1,18 @@
 export default defineNuxtRouteMiddleware((to) => {
   if (!process.client) return
 
-  // Only apply on root or role selection pages to funnel users
-  const shouldRedirect = to.path === '/' || to.path === '/home' || to.path === '/role'
+  // Funnel users from entry points to their role dashboards
+  const shouldRedirect =
+    to.path === '/' ||
+    to.path === '/home' ||
+    to.path === '/role' ||
+    to.path === '/dashboard'
+
   if (!shouldRedirect) return
 
-  const selectedRole = localStorage.getItem('neomaskan_selected_role') || localStorage.getItem('userRole')
+  const selectedRole =
+    localStorage.getItem('neomaskan_selected_role') ||
+    localStorage.getItem('userRole')
 
   if (selectedRole === 'resident') {
     return navigateTo('/dashboard/resident')

@@ -182,7 +182,8 @@ const getRoleIcon = (role: string) => {
 
 const getRedirectPathByRole = (role: 'resident' | 'tourist' | 'admin') => {
   if (role === 'admin') return '/admin'
-  if (role === 'tourist') return '/services'
+  if (role === 'tourist') return '/dashboard/tourist'
+  if (role === 'resident') return '/dashboard/resident'
   return '/dashboard'
 }
 
